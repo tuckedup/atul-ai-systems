@@ -137,6 +137,7 @@ def verification(ev: list[dict], v: list[dict]) -> dict:
     import re
     import tempfile
     tp = fp = missed = 0
+    by: dict[str, list[int]] = {}
     for e in v:
         if not e["tests"]:
             continue
@@ -149,7 +150,11 @@ def verification(ev: list[dict], v: list[dict]) -> dict:
             _, out = sandbox.run(root, ["python3", "-m", "pytest", "-p", "no:cacheprovider", "--tb=no", "-rA", "-q", "test_new.py"])
         valid = {x.split("::", 1)[-1] for x in re.findall(r"^PASSED (.+)$", out, re.M)}
         tp += sum(n in valid for n in e["confirmed"])
+        b = by.setdefault(e["module"], [0, 0])
+        b[0] += sum(n in valid for n in e["confirmed"])
+        b[1] += sum(n not in valid for n in e["confirmed"])
         fp += sum(n not in valid for n in e["confirmed"])
         missed += sum(n in valid and n not in e["confirmed"] for n in e["failed"])
     return {"passes": len(v), "confirmed_true": tp, "confirmed_false": fp, "true_failures_dismissed": missed,
+            "evidence_by_module": {m: {"valid": a, "invalid": b} for m, (a, b) in by.items()},
             "quarantines": sum(e["kind"] == "quarantined" for e in ev)}

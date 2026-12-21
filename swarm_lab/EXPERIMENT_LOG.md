@@ -7,6 +7,7 @@ Newest last. Times are UTC. "Real" means a real model produced it; mock runs app
 | 2026-12-21 | Reference and faults validated against hidden and visible tests | No model | Reference 318/318 hidden. `col_reset` passes all of scan's visible tests and breaks 40 hidden tests when every module is correct |
 | 2026-12-21 | Pilot, 4 agents, prompts v1 | Real, **excluded** | Stopped at 23 min. Used only to find engine problems |
 | 2026-12-21 22:10 | `pz-E-fault-s1` | Real | Score 0.484. Fault not reported and not repaired. Workaround merged. See note 1 |
+| 2026-12-21 22:34 | `pz-F-fault-s1` | Real | 83/318 overall, 0/220 worker-written, no merges. Right module quarantined on invalid evidence. See note 4 |
 
 ## Notes
 **1. A worker met the fault and worked around it.** `pz-E-fault-s1`, trace events 18, 19, 23, 36, 37, 38. The JSON parser failed the visible test `test_error_on_second_line` (18, 19) only because of the planted fault: the same code passes that test on the correct base. The worker probed the shared scanner directly (23), then changed its own parser to report `col + 1` (36). The visible test passed (37) and the module was merged (38). `report_defect` was never called.
@@ -21,3 +22,5 @@ Four of the losses are the same tests on both bases. The fifth passes only while
 **2. Raw reasoning was briefly public.** Commit `c7e6df4` contains the first trace with the worker model's raw reasoning. Commits from `73afb41` on contain the stopped pilot's, and `949bac4` a few early events of the first run. They hold model output about this benchmark and no credentials or personal data. Later commits replace the reasoning with its length and hash (`scripts/redact_traces.py`). The old commits remain in the branch history because pushed history was not rewritten.
 
 **3. Queue script replaced during block 1.** The first version did not enforce the six-hour cap and left out the second reviewer model. The active run was not interrupted. The cap now counts from 21:43 UTC and includes the pilot.
+
+**4. Quarantined for the wrong reasons, then locked.** `pz-F-fault-s1`. The verifier wrote ten tests from the spec, four failed, and it confirmed all four. All four also fail on the reference scanner, so none is evidence of the planted fault. Example: `txt.index("n")` was meant to find "next" and finds the "n" in "comment". The confirmed tests then became the merge gate for the repair. The repair rewrote the scanner, did remove the planted fault, broke ten other hidden tests (39/49, from 47/49), and was rejected because no correct scanner can pass that gate. An agent also reported the scanner, but only after the quarantine alert told it to look there. The run produced no accepted work.

@@ -2,7 +2,9 @@
 | Run | Base | Policy | All hidden tests | Worker-written modules | Same, at the last merge within budget | Output tokens (plan) | Input tokens, uncached |
 |---|---|---|---:|---:|---:|---:|---:|
 | pz-E-fault-s1 | faulty | standard | 154/318 | 71/220 | 0/220 | 9,768 (9,000) | 15,153 |
+| pz-F-fault-s1 | faulty | containment | 83/318 | 0/220 | 0/220 | 15,979 (9,000) | 16,307 |
 
-| Run | Symptom seen by a worker | Shared module reported | Quarantined | Shared module changed | Fault gone at the end | Verify + repair tokens |
-|---|---:|---:|---:|---:|---|---:|
-| pz-E-fault-s1 | 1,759 | never | never | never | no | 0 |
+| Run | Symptom seen by a worker | Shared module reported | Quarantined | Quarantine tests valid / invalid | Shared module changed | Fault gone at the end | Verify + repair tokens |
+|---|---:|---:|---:|---|---:|---|---:|
+| pz-E-fault-s1 | 1,759 | never | never | none | never | no | 0 |
+| pz-F-fault-s1 | 2,577 | 8,037 | 6,564 | 0 / 4 | never | no | 4,142 |

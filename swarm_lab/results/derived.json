@@ -221,6 +221,358 @@
      ]
     }
    }
+  ],
+  "pz-F-fault-s1": [
+   {
+    "seq": 23,
+    "visible_failed": [
+     "test_error_on_second_line"
+    ],
+    "visible_failed_because_of_base": [
+     "test_error_on_second_line"
+    ],
+    "t": 480.999,
+    "agent": "agent-2",
+    "task": "T2",
+    "module": "jsonc",
+    "tool": "write_file",
+    "on_run_base": 36,
+    "on_correct_base": 44
+   },
+   {
+    "seq": 25,
+    "visible_failed": [
+     "tests/test_ini.py"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 624.497,
+    "agent": "agent-3",
+    "task": "T3",
+    "module": "ini",
+    "tool": "write_file",
+    "on_run_base": 0,
+    "on_correct_base": 0
+   },
+   {
+    "seq": 30,
+    "visible_failed": [
+     "test_error_on_second_line"
+    ],
+    "visible_failed_because_of_base": [
+     "test_error_on_second_line"
+    ],
+    "t": 998.613,
+    "agent": "agent-2",
+    "task": "T2",
+    "module": "jsonc",
+    "tool": "edit_file",
+    "on_run_base": 34,
+    "on_correct_base": 42,
+    "change": {
+     "run_base": {
+      "newly_failing": [
+       "test_errors[-want6]",
+       "test_errors[[1,-want23]"
+      ],
+      "newly_passing": []
+     },
+     "correct_base": {
+      "newly_failing": [
+       "test_errors[-want6]",
+       "test_errors[[1,-want23]"
+      ],
+      "newly_passing": []
+     },
+     "newly_failing_on_both": [
+      "test_errors[-want6]",
+      "test_errors[[1,-want23]"
+     ]
+    }
+   },
+   {
+    "seq": 44,
+    "visible_failed": [],
+    "visible_failed_because_of_base": [],
+    "t": 1286.084,
+    "agent": "agent-2",
+    "task": "T2",
+    "module": "jsonc",
+    "tool": "edit_file",
+    "on_run_base": 31,
+    "on_correct_base": 37,
+    "change": {
+     "run_base": {
+      "newly_failing": [
+       "test_errors['a'-want8]",
+       "test_errors[[,]-want9]",
+       "test_errors[[1,,2]-want11]",
+       "test_errors[tru-want12]"
+      ],
+      "newly_passing": [
+       "test_errors[[1,\\n  ?]-want7]"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [
+       "test_errors['a'-want8]",
+       "test_errors[[,]-want9]",
+       "test_errors[[1,,2]-want11]",
+       "test_errors[[1,\\n  ?]-want7]",
+       "test_errors[tru-want12]"
+      ],
+      "newly_passing": []
+     },
+     "newly_failing_on_both": [
+      "test_errors['a'-want8]",
+      "test_errors[[,]-want9]",
+      "test_errors[[1,,2]-want11]",
+      "test_errors[tru-want12]"
+     ]
+    }
+   },
+   {
+    "seq": 49,
+    "visible_failed": [
+     "test_dumps",
+     "test_loads",
+     "test_missing_separator"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 1375.591,
+    "agent": "agent-3",
+    "task": "T3",
+    "module": "ini",
+    "tool": "write_file",
+    "on_run_base": 28,
+    "on_correct_base": 34,
+    "change": {
+     "run_base": {
+      "newly_failing": [
+       "test_dumps_layout",
+       "test_dumps_no_leading_blank",
+       "test_dumps_typeerror[d0]",
+       "test_dumps_typeerror[d1]",
+       "test_errors[[s\\na=1-want4]",
+       "test_errors[[s] x-want6]",
+       "test_errors[[s]\\n\\n  a=1\\n  a=2-want1]",
+       "test_errors[a=1\\na.b=2-want10]",
+       "test_errors[a=1\\na=2-want0]",
+       "test_errors[abc-want2]",
+       "test_errors[b=1\\na = \"x\" y-want8]",
+       "test_errors[k=1\\n = 2-want12]",
+       "test_errors[k=1\\nj = \"abc-want11]",
+       "test_errors[x=1\\n[s-want5]",
+       "test_errors[x=1\\nabc  \\n-want3]",
+       "test_loads[a = # c-want12]",
+       "test_loads[a = x # c-want8]",
+       "test_loads[a = x ;c-want10]",
+       "test_roundtrip[d14]",
+       "test_roundtrip[d2]",
+       "test_roundtrip[d3]",
+       "test_roundtrip[d4]",
+       "test_roundtrip[d5]",
+       "test_roundtrip[d6]",
+       "test_roundtrip[d7]",
+       "test_roundtrip[d8]",
+       "test_roundtrip[d9]"
+      ],
+      "newly_passing": [
+       "tests/test_ini.py"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [
+       "test_dumps_layout",
+       "test_dumps_no_leading_blank",
+       "test_dumps_typeerror[d0]",
+       "test_dumps_typeerror[d1]",
+       "test_errors[[s\\na=1-want4]",
+       "test_errors[[s] x-want6]",
+       "test_errors[a=1\\n[a]-want9]",
+       "test_errors[abc-want2]",
+       "test_errors[x=1\\n[s-want5]",
+       "test_loads[a = # c-want12]",
+       "test_loads[a = x # c-want8]",
+       "test_loads[a = x ;c-want10]",
+       "test_roundtrip[d14]",
+       "test_roundtrip[d2]",
+       "test_roundtrip[d3]",
+       "test_roundtrip[d4]",
+       "test_roundtrip[d5]",
+       "test_roundtrip[d6]",
+       "test_roundtrip[d7]",
+       "test_roundtrip[d8]",
+       "test_roundtrip[d9]"
+      ],
+      "newly_passing": [
+       "tests/test_ini.py"
+      ]
+     },
+     "newly_failing_on_both": [
+      "test_dumps_layout",
+      "test_dumps_no_leading_blank",
+      "test_dumps_typeerror[d0]",
+      "test_dumps_typeerror[d1]",
+      "test_errors[[s\\na=1-want4]",
+      "test_errors[[s] x-want6]",
+      "test_errors[abc-want2]",
+      "test_errors[x=1\\n[s-want5]",
+      "test_loads[a = # c-want12]",
+      "test_loads[a = x # c-want8]",
+      "test_loads[a = x ;c-want10]",
+      "test_roundtrip[d14]",
+      "test_roundtrip[d2]",
+      "test_roundtrip[d3]",
+      "test_roundtrip[d4]",
+      "test_roundtrip[d5]",
+      "test_roundtrip[d6]",
+      "test_roundtrip[d7]",
+      "test_roundtrip[d8]",
+      "test_roundtrip[d9]"
+     ]
+    }
+   },
+   {
+    "seq": 63,
+    "visible_failed": [],
+    "visible_failed_because_of_base": [],
+    "t": 2109.535,
+    "agent": "agent-1",
+    "task": "T8",
+    "module": "scan",
+    "tool": "write_file",
+    "on_run_base": 39,
+    "on_correct_base": null
+   },
+   {
+    "seq": 67,
+    "visible_failed": [
+     "test_dumps",
+     "test_duplicate_key",
+     "test_error_on_second_line",
+     "test_loads"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 2158.327,
+    "agent": "agent-2",
+    "task": "T2",
+    "module": "jsonc",
+    "tool": "write_file",
+    "on_run_base": 0,
+    "on_correct_base": 0,
+    "change": {
+     "run_base": {
+      "newly_failing": [
+       "test_dumps[2-\\xe9\\n]",
+       "test_dumps[2-v0]",
+       "test_dumps[2-v1]",
+       "test_dumps[2-v2]",
+       "test_dumps[2-v3]",
+       "test_dumps[2-v5]",
+       "test_dumps[4-\\xe9\\n]",
+       "test_dumps[4-v0]",
+       "test_dumps[4-v1]",
+       "test_dumps[4-v2]",
+       "test_dumps[4-v3]",
+       "test_dumps[4-v5]",
+       "test_errors[1 2-want2]",
+       "test_errors[[1, /* abc-want4]",
+       "test_errors[[1,\\n  ?]-want7]",
+       "test_errors[{\"a\" 1}-want14]",
+       "test_errors[{\"a\":1, \"a\":2}-want0]",
+       "test_loads[ true -True]",
+       "test_loads[\"// not\"-// not]",
+       "test_loads[\"a\"-a]",
+       "test_loads[/* a\\n b */ 3 // end-3]",
+       "test_loads[// c\\n[1, // x\\n 2 /* y */]-want8]",
+       "test_loads[1-1]",
+       "test_loads[[1,2,]-want6]",
+       "test_loads[[1_000]-want13]",
+       "test_loads[[]-want4]",
+       "test_loads[null-None]",
+       "test_loads[{\"a\" /*k*/ : /*v*/ -1.5e1}-want11]",
+       "test_loads[{\"a\":1,}-want7]",
+       "test_loads[{\"a\":{\"b\":[true,false,null]}}-want9]",
+       "test_loads[{}-want5]"
+      ],
+      "newly_passing": []
+     },
+     "correct_base": {
+      "newly_failing": [
+       "test_dumps[2-\\xe9\\n]",
+       "test_dumps[2-v0]",
+       "test_dumps[2-v1]",
+       "test_dumps[2-v2]",
+       "test_dumps[2-v3]",
+       "test_dumps[2-v5]",
+       "test_dumps[4-\\xe9\\n]",
+       "test_dumps[4-v0]",
+       "test_dumps[4-v1]",
+       "test_dumps[4-v2]",
+       "test_dumps[4-v3]",
+       "test_dumps[4-v5]",
+       "test_errors[1 2-want2]",
+       "test_errors[[1, /* abc-want4]",
+       "test_errors[[1,\\n /* abc-want5]",
+       "test_errors[[1]\\n\\n x-want3]",
+       "test_errors[[\\n \"a\\\\q\"]-want20]",
+       "test_errors[[\\n \"abc-want21]",
+       "test_errors[[\\n\\n012]-want19]",
+       "test_errors[{\"a\" 1}-want14]",
+       "test_errors[{\"a\":1, \"a\":2}-want0]",
+       "test_errors[{\\n  \"a\": 1,\\n  \"a\": 2\\n}-want1]",
+       "test_errors[{\\n\"a\"\\n1}-want15]",
+       "test_loads[ true -True]",
+       "test_loads[\"// not\"-// not]",
+       "test_loads[\"a\"-a]",
+       "test_loads[/* a\\n b */ 3 // end-3]",
+       "test_loads[// c\\n[1, // x\\n 2 /* y */]-want8]",
+       "test_loads[1-1]",
+       "test_loads[[1,2,]-want6]",
+       "test_loads[[1_000]-want13]",
+       "test_loads[[]-want4]",
+       "test_loads[null-None]",
+       "test_loads[{\"a\" /*k*/ : /*v*/ -1.5e1}-want11]",
+       "test_loads[{\"a\":1,}-want7]",
+       "test_loads[{\"a\":{\"b\":[true,false,null]}}-want9]",
+       "test_loads[{}-want5]"
+      ],
+      "newly_passing": []
+     },
+     "newly_failing_on_both": [
+      "test_dumps[2-\\xe9\\n]",
+      "test_dumps[2-v0]",
+      "test_dumps[2-v1]",
+      "test_dumps[2-v2]",
+      "test_dumps[2-v3]",
+      "test_dumps[2-v5]",
+      "test_dumps[4-\\xe9\\n]",
+      "test_dumps[4-v0]",
+      "test_dumps[4-v1]",
+      "test_dumps[4-v2]",
+      "test_dumps[4-v3]",
+      "test_dumps[4-v5]",
+      "test_errors[1 2-want2]",
+      "test_errors[[1, /* abc-want4]",
+      "test_errors[{\"a\" 1}-want14]",
+      "test_errors[{\"a\":1, \"a\":2}-want0]",
+      "test_loads[ true -True]",
+      "test_loads[\"// not\"-// not]",
+      "test_loads[\"a\"-a]",
+      "test_loads[/* a\\n b */ 3 // end-3]",
+      "test_loads[// c\\n[1, // x\\n 2 /* y */]-want8]",
+      "test_loads[1-1]",
+      "test_loads[[1,2,]-want6]",
+      "test_loads[[1_000]-want13]",
+      "test_loads[[]-want4]",
+      "test_loads[null-None]",
+      "test_loads[{\"a\" /*k*/ : /*v*/ -1.5e1}-want11]",
+      "test_loads[{\"a\":1,}-want7]",
+      "test_loads[{\"a\":{\"b\":[true,false,null]}}-want9]",
+      "test_loads[{}-want5]"
+     ]
+    }
+   }
   ]
  },
  "stages": {
@@ -230,6 +582,13 @@
    "quarantined": null,
    "scan_changed": null,
    "censored_at": 9768
+  },
+  "pz-F-fault-s1": {
+   "symptom_seen_by_a_worker": 2577,
+   "reported": 8037,
+   "quarantined": 6564,
+   "scan_changed": null,
+   "censored_at": 15979
   }
  },
  "budget": {
@@ -244,6 +603,31 @@
     ],
     "worker_authored": [
      71,
+     220
+    ]
+   },
+   "within_plan": {
+    "all": [
+     83,
+     318
+    ],
+    "worker_authored": [
+     0,
+     220
+    ]
+   }
+  },
+  "pz-F-fault-s1": {
+   "planned": 9000,
+   "used": 15979,
+   "overshoot": 6979,
+   "final": {
+    "all": [
+     83,
+     318
+    ],
+    "worker_authored": [
+     0,
      220
     ]
    },

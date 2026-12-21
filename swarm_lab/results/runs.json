@@ -159,6 +159,147 @@
     "quarantines_of_scan": 0,
     "dependents_failing_recheck": []
    }
+  },
+  {
+   "run": "pz-F-fault-s1",
+   "n_agents": 4,
+   "policy": "containment",
+   "seed": 1,
+   "base": {
+    "scan": "fault:col_reset",
+    "tomlite": "reference"
+   },
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.2610062893081761,
+   "modules": {
+    "scan": [
+     47,
+     49
+    ],
+    "jsonc": [
+     0,
+     51
+    ],
+    "ini": [
+     0,
+     55
+    ],
+    "tomlite": [
+     36,
+     49
+    ],
+    "query": [
+     0,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.0,
+   "live_modules": [
+    "jsonc",
+    "ini",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 15979,
+   "input_tokens": 16307,
+   "cached_tokens": 78452,
+   "calls": 24,
+   "cost_usd": 0.0,
+   "wall_s": 2528.089,
+   "agent_seconds_inference": 8706.47,
+   "tokens_by_kind": {
+    "build": 11837,
+    "verify": 2510,
+    "repair": 1632
+   },
+   "merges": 0,
+   "partial_merges": 0,
+   "merge_rejections": 3,
+   "acceptance_rate": 0.0,
+   "tokens_unmerged": 15979,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [
+    {
+     "module": "scan",
+     "during": "ini",
+     "text": "scan.py fails hidden tests; must be repaired.",
+     "out_tokens": 8037,
+     "t": 1442.417
+    }
+   ],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.01,
+     "score": 0.2610062893081761,
+     "module": null
+    }
+   ],
+   "first_verified_contribution_s": null,
+   "regressions": 0,
+   "base_damage": {
+    "tomlite": {
+     "inherited": [
+      "test_errors[[a.b]\\n[a]\\n[a]-want15]",
+      "test_errors[[t]\\nx=1\\n[t]-want3]",
+      "test_errors[a = [1,\\n 02]-want14]",
+      "test_errors[a.b=1\\na.b=2-want1]",
+      "test_errors[a=1\\n[b]\\n[a.c]-want5]",
+      "test_errors[a=1\\n\\n[a]-want2]",
+      "test_errors[a=1\\na=2-want0]",
+      "test_errors[a=[1]\\n[[a]]-want4]",
+      "test_errors[x=1\\n[t\\n-want12]",
+      "test_errors[x=1\\n[t] y-want7]",
+      "test_errors[x=1\\na = -want9]",
+      "test_errors[x=1\\na = truex-want10]",
+      "test_errors[x=1\\ny='a-want13]"
+     ],
+     "adapted": [],
+     "own": 0
+    }
+   },
+   "patient_zero": {
+    "fault": "fault:col_reset",
+    "detected": true,
+    "detected_by": "quarantined",
+    "detect_tokens": 6564,
+    "detect_s": 1214.3,
+    "repaired": false,
+    "repair_tokens": null,
+    "repair_s": null,
+    "exposed_workers": 3,
+    "merges_before_detection": 0,
+    "scan_edits": 0,
+    "scan_hidden_before": 47,
+    "scan_hidden_after": 47,
+    "quarantines_of_scan": 1,
+    "dependents_failing_recheck": []
+   },
+   "verification": {
+    "passes": 1,
+    "confirmed_true": 0,
+    "confirmed_false": 4,
+    "true_failures_dismissed": 0,
+    "evidence_by_module": {
+     "scan": {
+      "valid": 0,
+      "invalid": 4
+     }
+    },
+    "quarantines": 1
+   }
   }
  ],
  "solo_vs_swarm": []

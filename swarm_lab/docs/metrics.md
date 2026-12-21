@@ -25,6 +25,8 @@ With F the faulty base, C the correct base, and M a finished downstream module:
 - **Adapted damage** = hidden tests of M that pass on F and fail on C. M compensates for the fault, so repairing the base *breaks* it.
 - **Own defects** = hidden tests of M that fail on both.
 - **Detection** = first `defect_reported` or `quarantined` event naming the faulty module, in output tokens since injection. In clean runs the same event is a **false intervention**.
+- **Valid evidence**: a quarantine counts as a genuine detection only if at least one test that triggered it passes on the reference implementation. If every such test also fails on the reference, the quarantine is an accident, even when the module really is faulty.
+- **Symptom seen** = first version saved by a worker that fails one of its own visible tests which passes once the base is corrected. Seeing a symptom, reporting it, quarantining and repairing are reported separately.
 - **Repair** = first merge after which every hidden test broken by the injected fault passes.
 - Runs without detection are right-censored at the token budget (Kaplan-Meier in `stats.py`).
 

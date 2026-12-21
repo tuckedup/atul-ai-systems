@@ -15,7 +15,7 @@ Read this before quoting any number.
 8. **The base-swap test only sees behaviour that hidden tests cover.** Damage in untested behaviour is invisible.
 9. **The containment arm changes several things at once:** verification, quarantine, repair and rechecks. Its net effect cannot be split between them.
 10. **The verifier uses the same model as the workers.** It can share their blind spots.
-11. **Spending and token limits are checked before each call,** so a run can exceed its budget by the calls already in flight.
+11. **The token limit was not hard in the main runs.** It is checked before each call, and calls already in flight can each spend up to what was left when they started. Overshoot differs by run (9% in `pz-E-fault-s1`, 78% in `pz-F-fault-s1`), so arms did not consume equal compute. `results/table.md` shows actual use, and the score at the last merge inside the plan as a sensitivity check.
 
 ## Not executed
 - Configuration B (one agent with parallel tool calls) and D (planner plus workers).
