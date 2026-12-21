@@ -25,7 +25,7 @@ def cases(frank: str, n: int) -> list[dict]:
     pool = [x for x in json.loads((root / "benchmark_data.json").read_text())
             if x["split"] == "test" and len(x["article"]) <= 2600]
     pool.sort(key=lambda x: (x["hash"], x["model_name"]))
-    pick = random.Random(20261221).sample(pool, n)
+    pick = random.Random(20261221).sample(pool, 80)[:n]
     return [{"id": f"{x['hash'][:12]}-{x['model_name']}", "article": x["article"], "summary": x["summary"],
              "factual": lab[(x["hash"], x["model_name"])] == 1.0, "source": "xsum" if len(x["hash"]) == 8 else "cnndm"}
             for x in pick]
