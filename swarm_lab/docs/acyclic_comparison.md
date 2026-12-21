@@ -4,7 +4,7 @@
 
 ## What was and was not checked
 - Read: the public [`acyclic-labs/sdk`](https://github.com/acyclic-labs/sdk) repository at `b9fab6c` (18 November 2026). It was read, not built or run.
-- Not read: acyclic.dev (blocked here), the hosted Managed Agents product, and the Swarmbench task set or graders. They are not in the SDK repository. Any statement about Swarmbench in the original brief is unverified.
+- Not read: acyclic.dev (blocked here), the hosted Managed Agents product, and the Swarmbench task set or graders. They are not in the SDK repository. Search extracts of one example task are summarised in `literature_review.md`; they show hidden tests kept private, so the official benchmark could not be run.
 
 ## What the public code already does well
 | Topic | Public SDK | SwarmLab |

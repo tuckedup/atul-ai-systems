@@ -32,4 +32,21 @@ Patient Zero is **not** a new idea as a whole:
 | Models of error cascades | From Spark to Fire, REPA |
 | Correlated reviewers, effective votes | Nine Judges, Agreement Overstates Evidence |
 
-What I did not find in these searches is a measurement of what happens to downstream work **after the original error is fixed**. When a worker silently compensates for a faulty dependency, repairing the dependency breaks the worker's module. SwarmLab measures this by regrading each finished module against both the faulty and the corrected base. Not finding it in a limited search is weak evidence of novelty. Check Airlock and OrchestraBench in full before claiming it.
+### Closest work, found after the first run
+| Paper | What it already shows *(search)* | What it leaves open |
+|---|---|---|
+| *Seeing the Facts Is Not Enough*, [2609.32802](https://arxiv.org/abs/2609.32802) | Pre-registered fault injection in a four-agent pipeline on math problems, four open-weight models. One planted false step cut one model from 0.444 to 0.231. Giving the next agent the original problem recovers most of the loss | A linear message pipeline. No persistent shared artifact, no tests, no merge |
+| *Dependency Fabrication in Repository Deployment Agents*, [2611.23305](https://arxiv.org/abs/2611.23305) | Agents facing a dependency they cannot obtain usually build a stand-in. Rules against it reduce this but do not stop it, and harnesses mostly count the run as a success | The dependency is missing, not wrong. Single agents |
+| *Update from Hell*, [2608.30300](https://arxiv.org/abs/2608.30300) | Agents fix the first site of a breaking change and miss downstream ones | A known upgrade, not a silent fault |
+| *Do Coding Agents Catch Their Own Bugs?*, [2611.01181](https://arxiv.org/abs/2611.01181) | Title and listing only | Not read |
+| Airlock, [2611.06727](https://arxiv.org/abs/2611.06727) | On an alert, follows a provenance graph forward to isolate tainted actions. Contrasts itself with offline repair | What happens to work that was adapted to the fault, once the source is repaired |
+
+So these parts are **not** new: planting an upstream fault in a chain of agents, agents preferring a workaround to a report, and containment by provenance. The behaviour is also old in human software, where it is called bug-for-bug compatibility.
+
+### What may be left
+The unanswered question is narrower: in a shared code base with a merge gate, how much accepted downstream work was *changed to fit* a faulty dependency, and what does that work do after the dependency is repaired? SwarmLab measures it by regrading the same code on the faulty and the corrected base, and by regrading each edit before and after.
+
+Not finding this in a limited search is weak evidence that it is new. Read Airlock, OrchestraBench and 2609.32802 in full before claiming anything.
+
+## Acyclic's Swarmbench, as far as it can be seen from here
+Search extracts of an [example page](https://acyclic.dev/evals/examples/oscar-hundreds-of-agents) describe one task: 236 agents move django-oscar from Django 1.11 to 4.2. It is graded by 935 hidden tests behind a static gate, and 795 passed (85%). The page says hidden test names are private. The search summaries describe the benchmark as measuring delegation and how early agents start on work they expect to need. No public dataset, grader or single-agent control for that example was found. Two unrelated papers also use the name SwarmBench (2505.04364 and 2608.30661).

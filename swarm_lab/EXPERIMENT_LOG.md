@@ -18,6 +18,6 @@ Newest last. Times are UTC. "Real" means a real model produced it; mock runs app
 
 Four of the losses are the same tests on both bases. The fifth passes only while the base stays faulty. This is a replay of fixed code and is separate from the live clean continuation.
 
-**2. Raw reasoning was briefly public.** Commit `c7e6df4` contains the first trace with the worker model's raw reasoning, and commit `d4d9996` and earlier contain a partial pilot trace. They hold model output about this benchmark and no credentials or personal data. Later commits replace the reasoning with its length and hash (`scripts/redact_traces.py`). The old commits remain in the branch history because pushed history was not rewritten.
+**2. Raw reasoning was briefly public.** Commit `c7e6df4` contains the first trace with the worker model's raw reasoning. Commits from `73afb41` on contain the stopped pilot's, and `949bac4` a few early events of the first run. They hold model output about this benchmark and no credentials or personal data. Later commits replace the reasoning with its length and hash (`scripts/redact_traces.py`). The old commits remain in the branch history because pushed history was not rewritten.
 
 **3. Queue script replaced during block 1.** The first version did not enforce the six-hour cap and left out the second reviewer model. The active run was not interrupted. The cap now counts from 21:43 UTC and includes the pilot.
