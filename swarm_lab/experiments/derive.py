@@ -3,6 +3,8 @@
 
 policy_replay    Would running every visible test after each merge (G) have caught the base fault, and when?
 edit_history     Hidden-test score of every version a worker saved, on the run's base and on the correct base.
+stages           When a symptom was seen, reported, quarantined and repaired, in output tokens.
+budget           Tokens used against plan, and the score at the last merge inside the plan.
 isolated_agents  Configuration C: k isolated agents that split one budget, taken from prefixes of solo runs.
 """
 from __future__ import annotations
@@ -68,13 +70,18 @@ def isolated_agents(paths: list[pathlib.Path], g: Grader) -> dict:
             "best_possible_hidden_score": max(r["hidden_score"] for r in rows)}
 
 
+def _own(m: str, names: list[str]) -> set[str]:
+    """This module's own visible tests, by name. A module that cannot be imported yields its file name instead."""
+    return {x.split("::", 1)[-1] for x in names if x.startswith(f"tests/test_{m}.py")}
+
+
 def edit_history(path: pathlib.Path, g: Grader) -> list[dict]:
     """Grade every version a worker saved, on the run's own base and on the correct base.
 
     An edit that turns a visible test green while losing hidden tests on the CORRECT base is a harmful workaround.
     """
     ev = read(path)
-    base, cur, out = ev[0]["base"], {}, []
+    base, cur, prev, out = ev[0]["base"], {}, {}, []
     for e in ev:
         if e["kind"] == "exposed":
             cur.pop(e["agent"], None)
@@ -96,11 +103,53 @@ def edit_history(path: pathlib.Path, g: Grader) -> list[dict]:
             except (ValueError, KeyError, TypeError):
                 continue
             cur[e["agent"]] = new
-            row = {"t": e["t"], "agent": e["agent"], "task": e["task"], "module": m, "tool": c["name"],
-                   "on_run_base": g({**base, m: new}, m)["passed"],
-                   "on_correct_base": g({**base, "scan": REF_SCAN, m: new}, m)["passed"] if m != "scan" else None}
+            seen = _own(m, visible({**base, m: new})[1]) if m != "scan" else set()
+            now = g({**base, m: new}, m)
+            fixed = g({**base, "scan": REF_SCAN, m: new}, m) if m != "scan" else None
+            row = {"seq": e["seq"], "visible_failed": sorted(seen),
+                   "visible_failed_because_of_base": sorted(seen & _own(m, visible({**base, "scan": REF_SCAN, m: new})[0])) if seen else [],
+                   "t": e["t"], "agent": e["agent"], "task": e["task"], "module": m, "tool": c["name"],
+                   "on_run_base": now["passed"], "on_correct_base": fixed and fixed["passed"]}
+            last = prev.get((e["agent"], e["task"]))
+            if last and fixed and last[1]:
+                change = {}
+                for where, a_, b_ in (("run_base", last[0], now), ("correct_base", last[1], fixed)):
+                    fa, fb = set(a_["failed"]), set(b_["failed"])
+                    change[where] = {"newly_failing": sorted(fb - fa), "newly_passing": sorted(fa - fb)}
+                change["newly_failing_on_both"] = sorted(set(change["run_base"]["newly_failing"]) & set(change["correct_base"]["newly_failing"]))
+                row["change"] = change
+            prev[(e["agent"], e["task"])] = (now, fixed)
             out.append(row)
     return out
+
+
+def stages(ev: list[dict], edits: list[dict], fault: bool) -> dict:
+    """Seeing a symptom, reporting it, quarantining the base and repairing it are four different things."""
+    def tok(seq: int | None) -> int | None:
+        return None if seq is None else sum(c["out"] for c in ev if c["kind"] == "model_call" and c["seq"] <= seq)
+
+    def first(kind: str) -> int | None:
+        return next((e["seq"] for e in ev if e["kind"] == kind and e["module"] == "scan"), None)
+    sym = next((e["seq"] for e in edits if e["visible_failed_because_of_base"]), None) if fault else None
+    out = {"symptom_seen_by_a_worker": tok(sym), "reported": tok(first("defect_reported")), "quarantined": tok(first("quarantined"))}
+    out["scan_changed"] = tok(first("merge"))
+    out["censored_at"] = ev[-1]["output_tokens"]
+    return out
+
+
+def budget_view(ev: list[dict], g: Grader) -> dict:
+    """Actual use against plan, and the score at the last merge that fits inside the planned budget."""
+    plan, used = ev[0]["config"]["max_output_tokens"], ev[-1]["output_tokens"]
+    states = replay(ev)
+    inside = [f for e, f in states if e.get("out_tokens", 0) <= plan][-1]
+    live = [m for m in MODULES if m not in ev[0]["base"]]
+
+    def pair(files: dict[str, str], mods: list[str]) -> list[int]:
+        r = g.all(files)
+        return [sum(r[m]["passed"] for m in mods), sum(r[m]["total"] for m in mods)]
+    return {"planned": plan, "used": used, "overshoot": used - plan,
+            "final": {"all": pair(states[-1][1], MODULES), "worker_authored": pair(states[-1][1], live)},
+            "within_plan": {"all": pair(inside, MODULES), "worker_authored": pair(inside, live)}}
 
 
 def main() -> None:
@@ -111,6 +160,9 @@ def main() -> None:
     if len(solo) > 1:
         out["isolated_agents"] = isolated_agents(solo, g)
     out["edit_history"] = {p.stem: edit_history(p, g) for p in sorted((ROOT / "traces" / "patient_zero").glob("pz-*.jsonl")) if read(p)[-1]["kind"] == "run_end"}
+    done = {p.stem: read(p) for d in ("patient_zero", "solo_vs_swarm") for p in sorted((ROOT / "traces" / d).glob("*.jsonl")) if read(p)[-1]["kind"] == "run_end"}
+    out["stages"] = {n: stages(done[n], ed, done[n][0]["config"]["base"]["scan"].startswith("fault:")) for n, ed in out["edit_history"].items()}
+    out["budget"] = {n: budget_view(ev, g) for n, ev in done.items()}
     g.save()
     (ROOT / "results" / "derived.json").write_text(json.dumps(out, indent=1))
     for r in out["policy_replay"]:

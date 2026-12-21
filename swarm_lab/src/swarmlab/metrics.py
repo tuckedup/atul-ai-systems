@@ -99,7 +99,7 @@ def base_damage(states: list, g: Grader) -> dict:
             continue
         a, b = g(dirty, m), g(clean, m)
         fa, fb = set(a["failed"]), set(b["failed"])
-        out[m] = {"inherited": sorted(fa - fb), "adapted": sorted(fb - fa), "own": len(fa & fb)}
+        out[m] = {"inherited": sorted(fa - fb), "adapted": sorted(fb - fa), "own": b["total"] - b["passed"] - len(fb - fa)}
     return out
 
 

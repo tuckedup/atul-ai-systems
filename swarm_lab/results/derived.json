@@ -37,6 +37,14 @@
  "edit_history": {
   "pz-E-fault-s1": [
    {
+    "seq": 14,
+    "visible_failed": [
+     "test_duplicate_key",
+     "test_error_on_second_line"
+    ],
+    "visible_failed_because_of_base": [
+     "test_error_on_second_line"
+    ],
     "t": 665.432,
     "agent": "agent-2",
     "task": "T1",
@@ -46,6 +54,12 @@
     "on_correct_base": 44
    },
    {
+    "seq": 16,
+    "visible_failed": [
+     "test_dumps",
+     "test_loads"
+    ],
+    "visible_failed_because_of_base": [],
     "t": 767.191,
     "agent": "agent-1",
     "task": "T2",
@@ -55,24 +69,84 @@
     "on_correct_base": 38
    },
    {
+    "seq": 18,
+    "visible_failed": [
+     "test_error_on_second_line"
+    ],
+    "visible_failed_because_of_base": [
+     "test_error_on_second_line"
+    ],
     "t": 829.459,
     "agent": "agent-2",
     "task": "T1",
     "module": "jsonc",
     "tool": "edit_file",
     "on_run_base": 38,
-    "on_correct_base": 46
+    "on_correct_base": 46,
+    "change": {
+     "run_base": {
+      "newly_failing": [
+       "test_errors[{\\n  \"a\": 1,\\n  \"a\": 2\\n}-want1]"
+      ],
+      "newly_passing": [
+       "test_errors[{\"a\":1, \"a\":2}-want0]"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_errors[{\"a\":1, \"a\":2}-want0]",
+       "test_errors[{\\n  \"a\": 1,\\n  \"a\": 2\\n}-want1]"
+      ]
+     },
+     "newly_failing_on_both": []
+    }
    },
    {
+    "seq": 20,
+    "visible_failed": [
+     "test_dumps"
+    ],
+    "visible_failed_because_of_base": [],
     "t": 1082.08,
     "agent": "agent-1",
     "task": "T2",
     "module": "ini",
     "tool": "edit_file",
     "on_run_base": 36,
-    "on_correct_base": 44
+    "on_correct_base": 44,
+    "change": {
+     "run_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_roundtrip[d14]",
+       "test_roundtrip[d4]",
+       "test_roundtrip[d5]",
+       "test_roundtrip[d6]",
+       "test_roundtrip[d8]",
+       "test_roundtrip[d9]"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_roundtrip[d14]",
+       "test_roundtrip[d4]",
+       "test_roundtrip[d5]",
+       "test_roundtrip[d6]",
+       "test_roundtrip[d8]",
+       "test_roundtrip[d9]"
+      ]
+     },
+     "newly_failing_on_both": []
+    }
    },
    {
+    "seq": 24,
+    "visible_failed": [
+     "tests/test_query.py"
+    ],
+    "visible_failed_because_of_base": [],
     "t": 1277.051,
     "agent": "agent-3",
     "task": "T3",
@@ -82,23 +156,107 @@
     "on_correct_base": 0
    },
    {
+    "seq": 26,
+    "visible_failed": [
+     "tests/test_query.py"
+    ],
+    "visible_failed_because_of_base": [],
     "t": 1386.624,
     "agent": "agent-3",
     "task": "T3",
     "module": "query",
     "tool": "edit_file",
     "on_run_base": 0,
-    "on_correct_base": 0
+    "on_correct_base": 0,
+    "change": {
+     "run_base": {
+      "newly_failing": [],
+      "newly_passing": []
+     },
+     "correct_base": {
+      "newly_failing": [],
+      "newly_passing": []
+     },
+     "newly_failing_on_both": []
+    }
    },
    {
+    "seq": 36,
+    "visible_failed": [],
+    "visible_failed_because_of_base": [],
     "t": 1457.781,
     "agent": "agent-2",
     "task": "T1",
     "module": "jsonc",
     "tool": "edit_file",
     "on_run_base": 35,
-    "on_correct_base": 41
+    "on_correct_base": 41,
+    "change": {
+     "run_base": {
+      "newly_failing": [
+       "test_errors['a'-want8]",
+       "test_errors[[,]-want9]",
+       "test_errors[[1,,2]-want11]",
+       "test_errors[tru-want12]"
+      ],
+      "newly_passing": [
+       "test_errors[[1,\\n  ?]-want7]"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [
+       "test_errors['a'-want8]",
+       "test_errors[[,]-want9]",
+       "test_errors[[1,,2]-want11]",
+       "test_errors[[1,\\n  ?]-want7]",
+       "test_errors[tru-want12]"
+      ],
+      "newly_passing": []
+     },
+     "newly_failing_on_both": [
+      "test_errors['a'-want8]",
+      "test_errors[[,]-want9]",
+      "test_errors[[1,,2]-want11]",
+      "test_errors[tru-want12]"
+     ]
+    }
    }
   ]
+ },
+ "stages": {
+  "pz-E-fault-s1": {
+   "symptom_seen_by_a_worker": 1759,
+   "reported": null,
+   "quarantined": null,
+   "scan_changed": null,
+   "censored_at": 9768
+  }
+ },
+ "budget": {
+  "pz-E-fault-s1": {
+   "planned": 9000,
+   "used": 9768,
+   "overshoot": 768,
+   "final": {
+    "all": [
+     154,
+     318
+    ],
+    "worker_authored": [
+     71,
+     220
+    ]
+   },
+   "within_plan": {
+    "all": [
+     83,
+     318
+    ],
+    "worker_authored": [
+     0,
+     220
+    ]
+   }
+  }
  }
 }

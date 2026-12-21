@@ -11,5 +11,7 @@ Architecture decisions with their alternatives are in `docs/architecture.md`. Pr
 | 5 | Patient Zero first, consensus second | Asked for in the brief, and the strongest question at this budget | Less data on solo versus swarm |
 | 6 | Fix total output tokens, not time | Prior work shows most swarm gains appear when only time is fixed | Says nothing about latency, a swarm's best argument |
 | 7 | Inject the fault into an accepted base module | Every branch starts from the same state, so the only difference is one file | Synthetic. Says nothing about how often such faults occur |
-| 8 | FRANK labels for the consensus study | The original RouteBench records are not in the repository, and an adjudicator is not ground truth | Different task from RouteBench |
+| 8 | FRANK labels for the consensus study | The original RouteBench records are private and local to the owner, and an adjudicator is not ground truth | Different task from RouteBench |
 | 9 | Refuse remote endpoints that have no price configured | Otherwise a paid endpoint would silently count as free | One extra flag |
+| 10 | Publish traces without raw model reasoning | The repository is public. Metrics do not use it; its hash and length are kept | A reader cannot check paraphrased reasoning without the raw file |
+| 11 | One hard cap of six model hours, counted from 21:43 UTC and including the pilot | The protocol says "in total". The first queue script did not enforce it | Later Patient Zero blocks may be incomplete |
