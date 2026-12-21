@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import json
+import os
 import pathlib
 import shutil
 import sys
@@ -47,15 +48,18 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--budget", type=int, default=20000, help="total output tokens shared by all agents")
     ap.add_argument("--scan", default="", help="start from an accepted scan.py: 'reference' or 'fault:<name>'")
-    ap.add_argument("--base-url", default="http://127.0.0.1:8099/v1")
+    ap.add_argument("--base-url", default=os.environ.get("SWARMLAB_BASE_URL", "http://127.0.0.1:8099/v1"))
     ap.add_argument("--model", default="gpt-oss-20b")
     ap.add_argument("--extra", default='{"reasoning_effort":"low"}')
     ap.add_argument("--out", default=str(ROOT / "traces" / "adhoc"))
+    ap.add_argument("--usd-in", type=float, default=0.0, help="price per million input tokens; required for a remote endpoint")
+    ap.add_argument("--usd-out", type=float, default=0.0, help="price per million output tokens")
+    ap.add_argument("--max-usd", type=float, default=0.0, help="hard spending limit PER RUN; 0 refuses every priced endpoint")
     ap.add_argument("--hours", type=float, default=2.0, help="do not start new runs after this many hours")
     a = ap.parse_args()
-    client = Client(a.base_url, a.model, extra=json.loads(a.extra))
+    client = Client(a.base_url, a.model, usd_per_m_in=a.usd_in, usd_per_m_out=a.usd_out, extra=json.loads(a.extra))
     if a.mode == "single":
-        cfg = Config(a.run_id, a.agents, a.policy, a.seed, a.budget, base={"scan": a.scan} if a.scan else {})
+        cfg = Config(a.run_id, a.agents, a.policy, a.seed, a.budget, base={"scan": a.scan} if a.scan else {}, max_cost_usd=a.max_usd)
         print(go(cfg, client, pathlib.Path(a.out)), flush=True)
         return
     m = json.loads(pathlib.Path(a.matrix).read_text())
@@ -65,7 +69,7 @@ def main() -> None:
             print("time cap reached; rerun the same command to continue", flush=True)
             return
         with cf.ThreadPoolExecutor(len(group)) as ex:
-            for msg in ex.map(lambda c: go(Config(**{**m["defaults"], **c}), client, out), group):
+            for msg in ex.map(lambda c: go(Config(**{**m["defaults"], "max_cost_usd": a.max_usd, **c}), client, out), group):
                 print(msg, flush=True)
 
 

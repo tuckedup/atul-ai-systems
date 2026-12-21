@@ -9,6 +9,7 @@ import os
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 
@@ -68,6 +69,9 @@ class Reply:
     timings: dict
 
 
+LOCAL = ("127.0.0.1", "localhost", "::1")
+
+
 @dataclass
 class Client:
     base_url: str
@@ -84,6 +88,8 @@ class Client:
         budget.check()
         if (self.usd_per_m_in or self.usd_per_m_out) and budget.max_cost_usd <= 0:
             raise BudgetExceeded("priced endpoint configured but spending limit is $0")
+        if not (self.usd_per_m_in or self.usd_per_m_out) and urllib.parse.urlparse(self.base_url).hostname not in LOCAL:
+            raise BudgetExceeded("remote endpoint without token prices: spending could not be measured, so it is refused")
         body = {"model": self.model, "messages": messages, "temperature": temperature,
                 "max_tokens": max(16, min(max_tokens, budget.remaining_output())), **self.extra}
         if seed is not None:

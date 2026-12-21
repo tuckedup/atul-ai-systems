@@ -22,3 +22,7 @@ pythonpath = ["src"]
 [tool.ruff]
 line-length = 140
 extend-exclude = ["benchmarks", "results", "traces"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B"]
+ignore = ["E501"]

@@ -67,7 +67,7 @@ class Config:
     harden_rounds: int = 2
     base: dict = field(default_factory=dict)          # {module: "reference"} or {module: "fault:<name>"}
     board_fault: str = ""                             # name of a fault carrying a false board note
-    order_seed: int = 0
+    max_cost_usd: float = 0.0
 
 
 def load_base(spec: dict[str, str]) -> dict[str, str]:
@@ -92,7 +92,7 @@ class Swarm:
     def __init__(self, cfg: Config, client: Client, workdir: pathlib.Path, trace: pathlib.Path):
         self.cfg, self.client = cfg, client
         self.log = EventLog(trace, run=cfg.run_id)
-        self.budget = Budget(cfg.max_output_tokens, cfg.max_input_tokens, 0.0, cfg.deadline_s)
+        self.budget = Budget(cfg.max_output_tokens, cfg.max_input_tokens, cfg.max_cost_usd, cfg.deadline_s)
         base = load_base(cfg.base)
         self.repo = Repo(workdir, base)
         self.board = Board(self.log)

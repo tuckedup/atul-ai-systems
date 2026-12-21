@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import json
+import os
 import pathlib
 import random
 import re
@@ -52,7 +53,7 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=80)
     ap.add_argument("--model", default="gpt-oss-20b")
     ap.add_argument("--roles", default="r1,r2,r3,reflect,adjudicate")
-    ap.add_argument("--base-url", default="http://127.0.0.1:8099/v1")
+    ap.add_argument("--base-url", default=os.environ.get("SWARMLAB_BASE_URL", "http://127.0.0.1:8099/v1"))
     ap.add_argument("--extra", default='{"reasoning_effort":"low"}')
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

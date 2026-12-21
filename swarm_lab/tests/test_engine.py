@@ -44,6 +44,11 @@ def test_priced_endpoint_refused_at_zero_dollars():
         Client("http://127.0.0.1:1", "m", usd_per_m_out=1.0).chat([], Budget(10))
 
 
+def test_remote_endpoint_without_prices_is_refused():
+    with pytest.raises(BudgetExceeded, match="without token prices"):
+        Client("https://api.example.com/v1", "m").chat([], Budget(10, max_cost_usd=5))
+
+
 def test_broken_module_rejected_then_accepted_only_as_partial(tmp_path):
     bad = MockClient({"query": "def select(d, p):\n    return []\n"})
     files, ev, _ = run(tmp_path, client=bad, n_agents=2)
