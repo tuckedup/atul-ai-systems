@@ -1,0 +1,47 @@
+{
+ "out": "traces/solo_vs_swarm",
+ "defaults": {
+  "max_output_tokens": 16000,
+  "policy": "standard"
+ },
+ "groups": [
+  [
+   {
+    "run_id": "main-E-s2",
+    "n_agents": 4,
+    "seed": 2
+   }
+  ],
+  [
+   {
+    "run_id": "main-E-s1",
+    "n_agents": 4,
+    "seed": 1
+   }
+  ],
+  [
+   {
+    "run_id": "main-E-s3",
+    "n_agents": 4,
+    "seed": 3
+   }
+  ],
+  [
+   {
+    "run_id": "main-A-s1",
+    "n_agents": 1,
+    "seed": 1
+   },
+   {
+    "run_id": "main-A-s2",
+    "n_agents": 1,
+    "seed": 2
+   },
+   {
+    "run_id": "main-A-s3",
+    "n_agents": 1,
+    "seed": 3
+   }
+  ]
+ ]
+}

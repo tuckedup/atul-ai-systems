@@ -1,0 +1,104 @@
+import time
+
+import pytest
+from mock import MockClient, ref
+from swarmlab import grade, sandbox
+from swarmlab.board import Board
+from swarmlab.events import EventLog, read
+from swarmlab.inference import Budget, BudgetExceeded, Client
+from swarmlab.swarm import Config, Swarm, load_base
+
+
+def run(tmp_path, client=None, **kw):
+    cfg = Config(run_id="t", max_output_tokens=kw.pop("max_output_tokens", 10**6), harden_rounds=kw.pop("harden_rounds", 1), **kw)
+    s = Swarm(cfg, client or MockClient(), tmp_path / "w", tmp_path / "t.jsonl")
+    return s.run(), read(tmp_path / "t.jsonl"), s
+
+
+@pytest.mark.parametrize("n", [1, 4])
+def test_reference_sources_reach_full_score(tmp_path, n):
+    files, ev, _ = run(tmp_path, n_agents=n)
+    assert grade.score(grade.grade(files)) == 1.0
+    order = [e["module"] for e in ev if e["kind"] == "merge"]
+    assert order.index("scan") == 0 and order.index("convert") > order.index("interp") > order.index("query")
+
+
+def test_grader_totals_match_suite():
+    files = {m: ref(m) for m in grade.MODULES}
+    g = grade.grade(files)
+    assert {m: v["passed"] for m, v in g.items()} == grade.TOTALS
+
+
+def test_budget_is_shared_and_hard(tmp_path):
+    files, ev, s = run(tmp_path, n_agents=4, max_output_tokens=500)
+    assert s.budget.output_tokens <= 500 + 4 * 100
+    assert any(e["kind"] == "budget_stop" for e in ev)
+    b = Budget(10)
+    b.add(0, 0, 10, 0)
+    with pytest.raises(BudgetExceeded):
+        b.check()
+
+
+def test_priced_endpoint_refused_at_zero_dollars():
+    with pytest.raises(BudgetExceeded):
+        Client("http://127.0.0.1:1", "m", usd_per_m_out=1.0).chat([], Budget(10))
+
+
+def test_broken_module_rejected_then_accepted_only_as_partial(tmp_path):
+    bad = MockClient({"query": "def select(d, p):\n    return []\n"})
+    files, ev, _ = run(tmp_path, client=bad, n_agents=2)
+    assert any(e["kind"] == "merge_rejected" and e["module"] == "query" for e in ev)
+    assert [e["partial"] for e in ev if e["kind"] == "merge" and e["module"] == "query"] == [True]
+
+
+def test_faults_apply_and_pass_visible_scan_tests(tmp_path):
+    for f in ("col_reset", "peek_none"):
+        src = load_base({"scan": f"fault:{f}"})["scan"]
+        assert src != ref("scan")
+        (tmp_path / f / "polyconf").mkdir(parents=True)
+        (tmp_path / f / "polyconf/__init__.py").write_text("")
+        (tmp_path / f / "polyconf/scan.py").write_text(src)
+        assert sandbox.pytest(tmp_path / f, ["/t/test_scan.py"], extra_ro={"/t": grade.BENCH / "visible"})[0]
+
+
+def test_containment_quarantines_repairs_and_rechecks(tmp_path):
+    t = "from polyconf.scan import Scanner\ndef test_col():\n    s = Scanner('a\\nb')\n    s.next(); s.next()\n    assert s.col == 1\n"
+    c = MockClient(verify_tests={"scan": t}, confirm=["test_col"])
+    files, ev, _ = run(tmp_path, client=c, n_agents=2, policy="containment", base={"scan": "fault:col_reset"})
+    kinds = [e["kind"] for e in ev]
+    assert kinds.index("quarantined") < kinds.index("released")
+    assert files["scan"] == ref("scan")
+
+
+def test_quarantine_blocks_new_dependent_work(tmp_path):
+    b = Board(EventLog(tmp_path / "e.jsonl"))
+    b.add("build", "ini", needs=["scan"])
+    b.quarantined.add("scan")
+    assert b.claim("a", {"scan"}) is None
+    b.quarantined.clear()
+    assert b.claim("a", {"scan"}).module == "ini"
+
+
+def test_expired_lease_is_reclaimed_and_late_finish_ignored(tmp_path):
+    b = Board(EventLog(tmp_path / "e.jsonl"), lease_s=0.01)
+    b.add("build", "scan")
+    t = b.claim("a", set())
+    time.sleep(0.03)
+    assert b.claim("b", set()) is t
+    b.finish(t, True, "a")
+    assert t.status == "leased" and t.owner == "b"
+
+
+def test_sandbox_has_no_network_secrets_or_host_files(tmp_path, monkeypatch):
+    monkeypatch.setenv("SWARMLAB_API_KEY", "x")
+    code, out = sandbox.run(tmp_path, ["python3", "-c", "import os,socket\nprint(sorted(os.listdir('/')), 'SWARMLAB_API_KEY' in os.environ)\n"
+                                       "try:\n    socket.create_connection(('127.0.0.1', 8099), 1); print('NET')\nexcept OSError: print('no net')"])
+    assert "home" not in out and "False" in out and "no net" in out
+
+
+def test_agents_never_see_hidden_tests_or_reference(tmp_path):
+    c = MockClient()
+    run(tmp_path, client=c, n_agents=1)
+    seen = str(c.prompts)
+    assert "NEVER expose" not in seen and "test_newline_via_accept_and_skip" not in seen
+    assert not list((tmp_path / "w").rglob("*hidden*"))

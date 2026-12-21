@@ -77,7 +77,7 @@ class Client:
     usd_per_m_out: float = 0.0
     extra: dict = field(default_factory=dict)
     timeout_s: float = 1500.0
-    retries: int = 3
+    retries: int = 6
 
     def chat(self, messages: list[dict], budget: Budget, *, tools: list[dict] | None = None,
              max_tokens: int = 1024, temperature: float = 0.7, seed: int | None = None) -> Reply:
@@ -108,7 +108,7 @@ class Client:
             except OSError:
                 if attempt == self.retries:
                     raise
-            time.sleep(2 ** (attempt + 1))
+            time.sleep(min(30, 2 ** (attempt + 1)))
         u, ch = d["usage"], d["choices"][0]
         cached = (u.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0
         uncached, out = u["prompt_tokens"] - cached, u["completion_tokens"]

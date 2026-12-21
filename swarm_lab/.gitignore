@@ -1,0 +1,4 @@
+.work/
+*.gguf
+.env
+__pycache__/
