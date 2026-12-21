@@ -42,4 +42,9 @@ A hypothesis whose CI is inconclusive is reported as **unresolved**, not as supp
 Paired by seed, bootstrap over seeds or cases, raw values always shown. With 3 seeds no significance claim is made from seed-level tests; effects are reported descriptively with all points.
 
 ## Deviations
-(none yet)
+Recorded after the pilot and before any main run:
+
+1. **Smaller matrix.** The pilot measured about 11 output tok/s at full context, plus slow prompt processing. Patient Zero budget is 9,000 output tokens per run, with `tomlite.py` supplied in the snapshot as an existing consumer of the base (three seed blocks). Solo versus swarm uses 14,000 tokens and two seeds. Consensus uses 60 cases instead of 80.
+2. **Pilot stopped early** (one four-agent run, prompts v1, about 23 minutes) once it had exercised claiming, the sandbox, test feedback and recovery from a model refusal. It is kept in `traces/pilot/` and excluded from results.
+3. **Engine change v1 to v2.** A plain "done" message after passing tests now counts as a submit. In the pilot this wasted a call.
+4. **Execution order:** Patient Zero block 1, consensus, solo versus swarm, then Patient Zero blocks 2 and 3 until the 6-hour cap.

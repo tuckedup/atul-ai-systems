@@ -2,3 +2,4 @@
 *.gguf
 .env
 __pycache__/
+configs/.block1.json

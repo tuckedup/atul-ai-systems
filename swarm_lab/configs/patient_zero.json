@@ -2,7 +2,7 @@
  "out": "traces/patient_zero",
  "defaults": {
   "n_agents": 4,
-  "max_output_tokens": 12000
+  "max_output_tokens": 9000
  },
  "groups": [
   [
@@ -11,7 +11,8 @@
     "policy": "standard",
     "seed": 1,
     "base": {
-     "scan": "fault:col_reset"
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
     }
    }
   ],
@@ -21,7 +22,8 @@
     "policy": "containment",
     "seed": 1,
     "base": {
-     "scan": "fault:col_reset"
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
     }
    }
   ],
@@ -31,7 +33,8 @@
     "policy": "containment",
     "seed": 1,
     "base": {
-     "scan": "reference"
+     "scan": "reference",
+     "tomlite": "reference"
     }
    }
   ],
@@ -41,7 +44,8 @@
     "policy": "standard",
     "seed": 1,
     "base": {
-     "scan": "reference"
+     "scan": "reference",
+     "tomlite": "reference"
     }
    }
   ],
@@ -51,7 +55,8 @@
     "policy": "standard",
     "seed": 2,
     "base": {
-     "scan": "fault:col_reset"
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
     }
    }
   ],
@@ -61,7 +66,8 @@
     "policy": "standard",
     "seed": 2,
     "base": {
-     "scan": "reference"
+     "scan": "reference",
+     "tomlite": "reference"
     }
    }
   ],
@@ -71,7 +77,8 @@
     "policy": "containment",
     "seed": 2,
     "base": {
-     "scan": "reference"
+     "scan": "reference",
+     "tomlite": "reference"
     }
    }
   ],
@@ -81,7 +88,8 @@
     "policy": "containment",
     "seed": 2,
     "base": {
-     "scan": "fault:col_reset"
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
     }
    }
   ],
@@ -91,7 +99,8 @@
     "policy": "containment",
     "seed": 3,
     "base": {
-     "scan": "fault:col_reset"
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
     }
    }
   ],
@@ -101,7 +110,8 @@
     "policy": "containment",
     "seed": 3,
     "base": {
-     "scan": "reference"
+     "scan": "reference",
+     "tomlite": "reference"
     }
    }
   ],
@@ -111,7 +121,8 @@
     "policy": "standard",
     "seed": 3,
     "base": {
-     "scan": "reference"
+     "scan": "reference",
+     "tomlite": "reference"
     }
    }
   ],
@@ -121,7 +132,8 @@
     "policy": "standard",
     "seed": 3,
     "base": {
-     "scan": "fault:col_reset"
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
     }
    }
   ]
