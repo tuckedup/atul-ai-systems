@@ -58,6 +58,8 @@ def main() -> None:
     g.save()
     cons = res / "consensus" / "summary.json"
     data["consensus"] = json.loads(cons.read_text()) if cons.exists() else None
+    der = res / "derived.json"
+    data["derived"] = json.loads(der.read_text()) if der.exists() else None
     planned = {n: [r["run_id"] for grp in json.loads((ROOT / "configs" / f"{n}.json").read_text())["groups"] for r in grp] for n in SETS[1:]}
     data["planned"] = {n: [{"run": r, "done": any(x["run"] == r for x in data["sets"][n])} for r in ids] for n, ids in planned.items()}
     (res / "runs.json").write_text(json.dumps(data["sets"], indent=1))

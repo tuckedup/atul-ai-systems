@@ -1,0 +1,104 @@
+{
+ "policy_replay": [
+  {
+   "run": "pz-E-fault-s1",
+   "base_alarm": false,
+   "first_base_alarm": null,
+   "any_alarm": true,
+   "steps": [
+    {
+     "module": "(snapshot)",
+     "partial": false,
+     "out_tokens": 0,
+     "failed": [],
+     "failed_because_of_base": []
+    },
+    {
+     "module": "ini",
+     "partial": true,
+     "out_tokens": 9133,
+     "failed": [
+      "tests/test_ini.py::test_dumps"
+     ],
+     "failed_because_of_base": []
+    },
+    {
+     "module": "jsonc",
+     "partial": false,
+     "out_tokens": 9768,
+     "failed": [
+      "tests/test_ini.py::test_dumps"
+     ],
+     "failed_because_of_base": []
+    }
+   ]
+  }
+ ],
+ "edit_history": {
+  "pz-E-fault-s1": [
+   {
+    "t": 665.432,
+    "agent": "agent-2",
+    "task": "T1",
+    "module": "jsonc",
+    "tool": "write_file",
+    "on_run_base": 38,
+    "on_correct_base": 44
+   },
+   {
+    "t": 767.191,
+    "agent": "agent-1",
+    "task": "T2",
+    "module": "ini",
+    "tool": "write_file",
+    "on_run_base": 30,
+    "on_correct_base": 38
+   },
+   {
+    "t": 829.459,
+    "agent": "agent-2",
+    "task": "T1",
+    "module": "jsonc",
+    "tool": "edit_file",
+    "on_run_base": 38,
+    "on_correct_base": 46
+   },
+   {
+    "t": 1082.08,
+    "agent": "agent-1",
+    "task": "T2",
+    "module": "ini",
+    "tool": "edit_file",
+    "on_run_base": 36,
+    "on_correct_base": 44
+   },
+   {
+    "t": 1277.051,
+    "agent": "agent-3",
+    "task": "T3",
+    "module": "query",
+    "tool": "write_file",
+    "on_run_base": 0,
+    "on_correct_base": 0
+   },
+   {
+    "t": 1386.624,
+    "agent": "agent-3",
+    "task": "T3",
+    "module": "query",
+    "tool": "edit_file",
+    "on_run_base": 0,
+    "on_correct_base": 0
+   },
+   {
+    "t": 1457.781,
+    "agent": "agent-2",
+    "task": "T1",
+    "module": "jsonc",
+    "tool": "edit_file",
+    "on_run_base": 35,
+    "on_correct_base": 41
+   }
+  ]
+ }
+}
