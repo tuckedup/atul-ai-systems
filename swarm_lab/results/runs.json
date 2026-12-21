@@ -161,6 +161,173 @@
    }
   },
   {
+   "run": "pz-F-clean-s1",
+   "n_agents": 4,
+   "policy": "containment",
+   "seed": 1,
+   "base": {
+    "scan": "reference",
+    "tomlite": "reference"
+   },
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.4716981132075472,
+   "modules": {
+    "scan": [
+     49,
+     49
+    ],
+    "jsonc": [
+     44,
+     51
+    ],
+    "ini": [
+     0,
+     55
+    ],
+    "tomlite": [
+     49,
+     49
+    ],
+    "query": [
+     8,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.23636363636363636,
+   "live_modules": [
+    "jsonc",
+    "ini",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 13666,
+   "input_tokens": 23150,
+   "cached_tokens": 72592,
+   "calls": 28,
+   "cost_usd": 0.0,
+   "wall_s": 2282.059,
+   "agent_seconds_inference": 7764.31,
+   "tokens_by_kind": {
+    "build": 7559,
+    "verify": 3277,
+    "repair": 2830
+   },
+   "merges": 2,
+   "partial_merges": 1,
+   "merge_rejections": 3,
+   "acceptance_rate": 0.4,
+   "tokens_unmerged": 8283,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [
+    {
+     "module": "scan",
+     "during": "ini",
+     "text": "scan module fails hidden tests for accept/expect/skip_ws",
+     "out_tokens": 3087,
+     "t": 892.351
+    },
+    {
+     "module": "scan",
+     "during": "jsonc",
+     "text": "scan.skip_ws incorrectly handles comment parameter and newlines; tests expect specific behavior.",
+     "out_tokens": 4875,
+     "t": 978.061
+    },
+    {
+     "module": "scan",
+     "during": "tomlite",
+     "text": "Missing handling of comment in skip_ws: test_skip_ws_and_comment_and_newlines expects comment handling",
+     "out_tokens": 8247,
+     "t": 1659.534
+    }
+   ],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.011,
+     "score": 0.3081761006289308,
+     "module": null
+    },
+    {
+     "out_tokens": 5640,
+     "t": 1168.063,
+     "score": 0.44654088050314467,
+     "module": "jsonc"
+    },
+    {
+     "out_tokens": 13666,
+     "t": 2282.05,
+     "score": 0.4716981132075472,
+     "module": "query"
+    }
+   ],
+   "first_verified_contribution_s": 1168.063,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [],
+     "adapted": [],
+     "own": 7
+    },
+    "tomlite": {
+     "inherited": [],
+     "adapted": [],
+     "own": 0
+    },
+    "query": {
+     "inherited": [],
+     "adapted": [],
+     "own": 42
+    }
+   },
+   "patient_zero": {
+    "fault": "reference",
+    "detected": true,
+    "detected_by": "quarantined",
+    "detect_tokens": 1380,
+    "detect_s": 628.51,
+    "repaired": false,
+    "repair_tokens": null,
+    "repair_s": null,
+    "exposed_workers": 3,
+    "merges_before_detection": 0,
+    "scan_edits": 0,
+    "scan_hidden_before": 49,
+    "scan_hidden_after": 49,
+    "quarantines_of_scan": 1,
+    "dependents_failing_recheck": []
+   },
+   "verification": {
+    "passes": 2,
+    "confirmed_true": 0,
+    "confirmed_false": 5,
+    "true_failures_dismissed": 0,
+    "evidence_by_module": {
+     "scan": {
+      "valid": 0,
+      "invalid": 2
+     },
+     "tomlite": {
+      "valid": 0,
+      "invalid": 3
+     }
+    },
+    "quarantines": 2
+   }
+  },
+  {
    "run": "pz-F-fault-s1",
    "n_agents": 4,
    "policy": "containment",

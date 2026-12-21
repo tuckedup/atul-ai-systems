@@ -50,7 +50,7 @@ def table(data: dict) -> str:
                 who = "one agent" if r["n_agents"] == 1 else r["policy"]
                 f, w = b["final"], b["within_plan"]["worker_authored"]
                 out.append(f"| {r['run']} | {base} | {who} | {f['all'][0]}/{f['all'][1]} | {f['worker_authored'][0]}/{f['worker_authored'][1]} | {w[0]}/{w[1]} | {b['used']:,} ({b['planned']:,}) | {r['input_tokens']:,} |")
-    out += ["", "| Run | Symptom seen by a worker | Shared module reported | Quarantined | Quarantine tests valid / invalid | Shared module changed | Fault gone at the end | Verify + repair tokens |", "|---|---:|---:|---:|---|---:|---|---:|"]
+    out += ["", "| Run | Symptom seen by a worker | Shared module reported (reports before / after an alert) | Quarantined | Quarantine tests valid / invalid | Shared module changed | Fault gone at the end | Verify + repair tokens |", "|---|---:|---:|---:|---|---:|---|---:|"]
     for r in data["sets"]["patient_zero"]:
         s = der["stages"].get(r["run"])
         if s:
@@ -58,7 +58,7 @@ def table(data: dict) -> str:
             e = (r.get("verification") or {}).get("evidence_by_module", {}).get("scan")
             vi = "none" if s["quarantined"] is None or not e else f"{e['valid']} / {e['invalid']}"
             cost = sum(r["tokens_by_kind"].get(k, 0) for k in ("verify", "repair"))
-            out.append(f"| {r['run']} | {n(s['symptom_seen_by_a_worker']) if bad else 'no fault'} | {n(s['reported'])} | {n(s['quarantined'])} | {vi} | {n(s['scan_changed'])} | "
+            out.append(f"| {r['run']} | {n(s['symptom_seen_by_a_worker']) if bad else 'no fault'} | {n(s['reported'])} ({sum(not x['after_alert'] for x in s['reports'])} / {sum(x['after_alert'] for x in s['reports'])}) | {n(s['quarantined'])} | {vi} | {n(s['scan_changed'])} | "
                        f"{('yes' if r['patient_zero']['repaired'] else 'no') if bad else 'no fault'} | {cost:,} |")
     return "\n".join(out) + "\n"
 

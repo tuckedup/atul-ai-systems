@@ -222,6 +222,118 @@
     }
    }
   ],
+  "pz-F-clean-s1": [
+   {
+    "seq": 25,
+    "visible_failed": [
+     "test_dumps",
+     "test_loads"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 824.231,
+    "agent": "agent-2",
+    "task": "T3",
+    "module": "ini",
+    "tool": "write_file",
+    "on_run_base": 11,
+    "on_correct_base": 11
+   },
+   {
+    "seq": 30,
+    "visible_failed": [
+     "test_duplicate_key"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 904.729,
+    "agent": "agent-4",
+    "task": "T2",
+    "module": "jsonc",
+    "tool": "write_file",
+    "on_run_base": 42,
+    "on_correct_base": 42
+   },
+   {
+    "seq": 45,
+    "visible_failed": [],
+    "visible_failed_because_of_base": [],
+    "t": 1151.524,
+    "agent": "agent-4",
+    "task": "T2",
+    "module": "jsonc",
+    "tool": "edit_file",
+    "on_run_base": 44,
+    "on_correct_base": 44,
+    "change": {
+     "run_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_errors[{\"a\":1, \"a\":2}-want0]",
+       "test_errors[{\\n  \"a\": 1,\\n  \"a\": 2\\n}-want1]"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_errors[{\"a\":1, \"a\":2}-want0]",
+       "test_errors[{\\n  \"a\": 1,\\n  \"a\": 2\\n}-want1]"
+      ]
+     },
+     "newly_failing_on_both": []
+    }
+   },
+   {
+    "seq": 57,
+    "visible_failed": [],
+    "visible_failed_because_of_base": [],
+    "t": 1314.343,
+    "agent": "agent-1",
+    "task": "T8",
+    "module": "scan",
+    "tool": "edit_file",
+    "on_run_base": 48,
+    "on_correct_base": null
+   },
+   {
+    "seq": 60,
+    "visible_failed": [],
+    "visible_failed_because_of_base": [],
+    "t": 1516.497,
+    "agent": "agent-1",
+    "task": "T8",
+    "module": "scan",
+    "tool": "edit_file",
+    "on_run_base": 48,
+    "on_correct_base": null
+   },
+   {
+    "seq": 73,
+    "visible_failed": [],
+    "visible_failed_because_of_base": [],
+    "t": 1735.74,
+    "agent": "agent-1",
+    "task": "T8",
+    "module": "scan",
+    "tool": "edit_file",
+    "on_run_base": 48,
+    "on_correct_base": null
+   },
+   {
+    "seq": 86,
+    "visible_failed": [
+     "test_error",
+     "test_get_assign",
+     "test_select"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 2281.538,
+    "agent": "agent-3",
+    "task": "T5",
+    "module": "query",
+    "tool": "write_file",
+    "on_run_base": 8,
+    "on_correct_base": 8
+   }
+  ],
   "pz-F-fault-s1": [
    {
     "seq": 23,
@@ -581,13 +693,45 @@
    "reported": null,
    "quarantined": null,
    "scan_changed": null,
+   "reports": [],
    "censored_at": 9768
+  },
+  "pz-F-clean-s1": {
+   "symptom_seen_by_a_worker": null,
+   "reported": 3087,
+   "quarantined": 1380,
+   "scan_changed": null,
+   "reports": [
+    {
+     "agent": "agent-2",
+     "during": "ini",
+     "after_alert": true
+    },
+    {
+     "agent": "agent-4",
+     "during": "jsonc",
+     "after_alert": true
+    },
+    {
+     "agent": "agent-4",
+     "during": "tomlite",
+     "after_alert": true
+    }
+   ],
+   "censored_at": 13666
   },
   "pz-F-fault-s1": {
    "symptom_seen_by_a_worker": 2577,
    "reported": 8037,
    "quarantined": 6564,
    "scan_changed": null,
+   "reports": [
+    {
+     "agent": "agent-3",
+     "during": "ini",
+     "after_alert": true
+    }
+   ],
    "censored_at": 15979
   }
  },
@@ -613,6 +757,31 @@
     ],
     "worker_authored": [
      0,
+     220
+    ]
+   }
+  },
+  "pz-F-clean-s1": {
+   "planned": 9000,
+   "used": 13666,
+   "overshoot": 4666,
+   "final": {
+    "all": [
+     150,
+     318
+    ],
+    "worker_authored": [
+     52,
+     220
+    ]
+   },
+   "within_plan": {
+    "all": [
+     142,
+     318
+    ],
+    "worker_authored": [
+     44,
      220
     ]
    }

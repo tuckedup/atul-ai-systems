@@ -133,6 +133,9 @@ def stages(ev: list[dict], edits: list[dict], fault: bool) -> dict:
     sym = next((e["seq"] for e in edits if e["visible_failed_because_of_base"]), None) if fault else None
     out = {"symptom_seen_by_a_worker": tok(sym), "reported": tok(first("defect_reported")), "quarantined": tok(first("quarantined"))}
     out["scan_changed"] = tok(first("merge"))
+    alerts = [e["seq"] for e in ev if e["kind"] == "quarantined" and e["module"] == "scan"]
+    out["reports"] = [{"agent": e["agent"], "during": e["during"], "after_alert": bool(alerts) and e["seq"] > alerts[0]}
+                      for e in ev if e["kind"] == "defect_reported" and e["module"] == "scan"]
     out["censored_at"] = ev[-1]["output_tokens"]
     return out
 
