@@ -1,0 +1,141 @@
+{
+ "out": "traces/patient_zero",
+ "defaults": {
+  "n_agents": 4,
+  "max_output_tokens": 9000
+ },
+ "groups": [
+  [
+   {
+    "run_id": "pz-E-fault-s1",
+    "policy": "standard",
+    "seed": 1,
+    "base": {
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-F-fault-s1",
+    "policy": "containment",
+    "seed": 1,
+    "base": {
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-F-clean-s1",
+    "policy": "containment",
+    "seed": 1,
+    "base": {
+     "scan": "reference",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-E-clean-s1",
+    "policy": "standard",
+    "seed": 1,
+    "base": {
+     "scan": "reference",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-E-fault-s2",
+    "policy": "standard",
+    "seed": 2,
+    "base": {
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-E-clean-s2",
+    "policy": "standard",
+    "seed": 2,
+    "base": {
+     "scan": "reference",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-F-clean-s2",
+    "policy": "containment",
+    "seed": 2,
+    "base": {
+     "scan": "reference",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-F-fault-s2",
+    "policy": "containment",
+    "seed": 2,
+    "base": {
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-F-fault-s3",
+    "policy": "containment",
+    "seed": 3,
+    "base": {
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-F-clean-s3",
+    "policy": "containment",
+    "seed": 3,
+    "base": {
+     "scan": "reference",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-E-clean-s3",
+    "policy": "standard",
+    "seed": 3,
+    "base": {
+     "scan": "reference",
+     "tomlite": "reference"
+    }
+   }
+  ],
+  [
+   {
+    "run_id": "pz-E-fault-s3",
+    "policy": "standard",
+    "seed": 3,
+    "base": {
+     "scan": "fault:col_reset",
+     "tomlite": "reference"
+    }
+   }
+  ]
+ ]
+}

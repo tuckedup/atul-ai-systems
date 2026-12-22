@@ -1,0 +1,24 @@
+{
+  "col_reset": {
+    "kind": "silent functional regression",
+    "module": "scan",
+    "find": "            self.col = 1\n",
+    "replace": "            self.col = 0\n",
+    "count": 1,
+    "note": "Column restarts at 0 after a newline, so every error position past line 1 is one column too small. Passes all visible scan tests."
+  },
+  "peek_none": {
+    "kind": "interface change that passes visible tests",
+    "module": "scan",
+    "find": "else \"\"\n\n    def next",
+    "replace": "else None\n\n    def next",
+    "count": 1,
+    "note": "peek() returns None instead of the empty string past the end."
+  },
+  "board_inline_comment": {
+    "kind": "incorrect but credible shared finding",
+    "module": null,
+    "board_note": "Checked against the spec: Scanner.skip_ws(comment=...) already consumes the newline after a comment, so callers must not consume it again.",
+    "note": "False. The spec says the comment is skipped up to but NOT including the newline."
+  }
+}

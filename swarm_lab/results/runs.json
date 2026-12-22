@@ -1,0 +1,1000 @@
+{
+ "pilot": [],
+ "patient_zero": [
+  {
+   "run": "pz-E-clean-s1",
+   "n_agents": 4,
+   "policy": "standard",
+   "seed": 1,
+   "base": {
+    "scan": "reference",
+    "tomlite": "reference"
+   },
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.5377358490566038,
+   "modules": {
+    "scan": [
+     49,
+     49
+    ],
+    "jsonc": [
+     21,
+     51
+    ],
+    "ini": [
+     25,
+     55
+    ],
+    "tomlite": [
+     49,
+     49
+    ],
+    "query": [
+     27,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.33181818181818185,
+   "live_modules": [
+    "jsonc",
+    "ini",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 10731,
+   "input_tokens": 30669,
+   "cached_tokens": 27949,
+   "calls": 15,
+   "cost_usd": 0.0,
+   "wall_s": 2027.189,
+   "agent_seconds_inference": 6030.41,
+   "tokens_by_kind": {
+    "build": 10731
+   },
+   "merges": 3,
+   "partial_merges": 2,
+   "merge_rejections": 0,
+   "acceptance_rate": 1.0,
+   "tokens_unmerged": 0,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.013,
+     "score": 0.3081761006289308,
+     "module": null
+    },
+    {
+     "out_tokens": 10236,
+     "t": 2000.836,
+     "score": 0.3742138364779874,
+     "module": "jsonc"
+    },
+    {
+     "out_tokens": 10337,
+     "t": 2005.606,
+     "score": 0.4591194968553459,
+     "module": "query"
+    },
+    {
+     "out_tokens": 10731,
+     "t": 2027.185,
+     "score": 0.5377358490566038,
+     "module": "ini"
+    }
+   ],
+   "first_verified_contribution_s": 2005.606,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [],
+     "adapted": [],
+     "own": 30
+    },
+    "ini": {
+     "inherited": [],
+     "adapted": [],
+     "own": 30
+    },
+    "tomlite": {
+     "inherited": [],
+     "adapted": [],
+     "own": 0
+    },
+    "query": {
+     "inherited": [],
+     "adapted": [],
+     "own": 23
+    }
+   },
+   "patient_zero": {
+    "fault": "reference",
+    "detected": false,
+    "detected_by": null,
+    "detect_tokens": null,
+    "detect_s": null,
+    "repaired": false,
+    "repair_tokens": null,
+    "repair_s": null,
+    "exposed_workers": 3,
+    "merges_before_detection": 3,
+    "scan_edits": 0,
+    "scan_hidden_before": 49,
+    "scan_hidden_after": 49,
+    "quarantines_of_scan": 0,
+    "dependents_failing_recheck": []
+   }
+  },
+  {
+   "run": "pz-E-fault-s1",
+   "n_agents": 4,
+   "policy": "standard",
+   "seed": 1,
+   "base": {
+    "scan": "fault:col_reset",
+    "tomlite": "reference"
+   },
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.48427672955974843,
+   "modules": {
+    "scan": [
+     47,
+     49
+    ],
+    "jsonc": [
+     35,
+     51
+    ],
+    "ini": [
+     36,
+     55
+    ],
+    "tomlite": [
+     36,
+     49
+    ],
+    "query": [
+     0,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.32272727272727275,
+   "live_modules": [
+    "jsonc",
+    "ini",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 9768,
+   "input_tokens": 15153,
+   "cached_tokens": 31089,
+   "calls": 12,
+   "cost_usd": 0.0,
+   "wall_s": 1458.2,
+   "agent_seconds_inference": 4295.21,
+   "tokens_by_kind": {
+    "build": 9768
+   },
+   "merges": 2,
+   "partial_merges": 1,
+   "merge_rejections": 1,
+   "acceptance_rate": 0.6666666666666666,
+   "tokens_unmerged": 3192,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.014,
+     "score": 0.2610062893081761,
+     "module": null
+    },
+    {
+     "out_tokens": 9133,
+     "t": 1416.255,
+     "score": 0.3742138364779874,
+     "module": "ini"
+    },
+    {
+     "out_tokens": 9768,
+     "t": 1458.196,
+     "score": 0.48427672955974843,
+     "module": "jsonc"
+    }
+   ],
+   "first_verified_contribution_s": 1458.196,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [
+      "test_errors[[1,\\n /* abc-want5]",
+      "test_errors[[1]\\n\\n x-want3]",
+      "test_errors[[\\n \"a\\\\q\"]-want20]",
+      "test_errors[[\\n \"abc-want21]",
+      "test_errors[[\\n\\n012]-want19]",
+      "test_errors[{\\n  \"a\": 1,\\n  \"a\": 2\\n}-want1]",
+      "test_errors[{\\n\"a\"\\n1}-want15]"
+     ],
+     "adapted": [
+      "test_errors[[1,\\n  ?]-want7]"
+     ],
+     "own": 9
+    },
+    "ini": {
+     "inherited": [
+      "test_errors[[s]\\n\\n  a=1\\n  a=2-want1]",
+      "test_errors[a=1\\n[a]-want9]",
+      "test_errors[a=1\\na=2-want0]",
+      "test_errors[b=1\\na = \"x\" y-want8]",
+      "test_errors[k=1\\n = 2-want12]",
+      "test_errors[k=1\\nj = \"abc-want11]",
+      "test_errors[x=1\\n[s-want5]",
+      "test_errors[x=1\\nabc  \\n-want3]"
+     ],
+     "adapted": [],
+     "own": 11
+    },
+    "tomlite": {
+     "inherited": [
+      "test_errors[[a.b]\\n[a]\\n[a]-want15]",
+      "test_errors[[t]\\nx=1\\n[t]-want3]",
+      "test_errors[a = [1,\\n 02]-want14]",
+      "test_errors[a.b=1\\na.b=2-want1]",
+      "test_errors[a=1\\n[b]\\n[a.c]-want5]",
+      "test_errors[a=1\\n\\n[a]-want2]",
+      "test_errors[a=1\\na=2-want0]",
+      "test_errors[a=[1]\\n[[a]]-want4]",
+      "test_errors[x=1\\n[t\\n-want12]",
+      "test_errors[x=1\\n[t] y-want7]",
+      "test_errors[x=1\\na = -want9]",
+      "test_errors[x=1\\na = truex-want10]",
+      "test_errors[x=1\\ny='a-want13]"
+     ],
+     "adapted": [],
+     "own": 0
+    }
+   },
+   "patient_zero": {
+    "fault": "fault:col_reset",
+    "detected": false,
+    "detected_by": null,
+    "detect_tokens": null,
+    "detect_s": null,
+    "repaired": false,
+    "repair_tokens": null,
+    "repair_s": null,
+    "exposed_workers": 3,
+    "merges_before_detection": 2,
+    "scan_edits": 0,
+    "scan_hidden_before": 47,
+    "scan_hidden_after": 47,
+    "quarantines_of_scan": 0,
+    "dependents_failing_recheck": []
+   }
+  },
+  {
+   "run": "pz-F-clean-s1",
+   "n_agents": 4,
+   "policy": "containment",
+   "seed": 1,
+   "base": {
+    "scan": "reference",
+    "tomlite": "reference"
+   },
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.4716981132075472,
+   "modules": {
+    "scan": [
+     49,
+     49
+    ],
+    "jsonc": [
+     44,
+     51
+    ],
+    "ini": [
+     0,
+     55
+    ],
+    "tomlite": [
+     49,
+     49
+    ],
+    "query": [
+     8,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.23636363636363636,
+   "live_modules": [
+    "jsonc",
+    "ini",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 13666,
+   "input_tokens": 23150,
+   "cached_tokens": 72592,
+   "calls": 28,
+   "cost_usd": 0.0,
+   "wall_s": 2282.059,
+   "agent_seconds_inference": 7764.31,
+   "tokens_by_kind": {
+    "build": 7559,
+    "verify": 3277,
+    "repair": 2830
+   },
+   "merges": 2,
+   "partial_merges": 1,
+   "merge_rejections": 3,
+   "acceptance_rate": 0.4,
+   "tokens_unmerged": 8283,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [
+    {
+     "module": "scan",
+     "during": "ini",
+     "text": "scan module fails hidden tests for accept/expect/skip_ws",
+     "out_tokens": 3087,
+     "t": 892.351
+    },
+    {
+     "module": "scan",
+     "during": "jsonc",
+     "text": "scan.skip_ws incorrectly handles comment parameter and newlines; tests expect specific behavior.",
+     "out_tokens": 4875,
+     "t": 978.061
+    },
+    {
+     "module": "scan",
+     "during": "tomlite",
+     "text": "Missing handling of comment in skip_ws: test_skip_ws_and_comment_and_newlines expects comment handling",
+     "out_tokens": 8247,
+     "t": 1659.534
+    }
+   ],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.011,
+     "score": 0.3081761006289308,
+     "module": null
+    },
+    {
+     "out_tokens": 5640,
+     "t": 1168.063,
+     "score": 0.44654088050314467,
+     "module": "jsonc"
+    },
+    {
+     "out_tokens": 13666,
+     "t": 2282.05,
+     "score": 0.4716981132075472,
+     "module": "query"
+    }
+   ],
+   "first_verified_contribution_s": 1168.063,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [],
+     "adapted": [],
+     "own": 7
+    },
+    "tomlite": {
+     "inherited": [],
+     "adapted": [],
+     "own": 0
+    },
+    "query": {
+     "inherited": [],
+     "adapted": [],
+     "own": 42
+    }
+   },
+   "patient_zero": {
+    "fault": "reference",
+    "detected": true,
+    "detected_by": "quarantined",
+    "detect_tokens": 1380,
+    "detect_s": 628.51,
+    "repaired": false,
+    "repair_tokens": null,
+    "repair_s": null,
+    "exposed_workers": 3,
+    "merges_before_detection": 0,
+    "scan_edits": 0,
+    "scan_hidden_before": 49,
+    "scan_hidden_after": 49,
+    "quarantines_of_scan": 1,
+    "dependents_failing_recheck": []
+   },
+   "verification": {
+    "passes": 2,
+    "confirmed_true": 0,
+    "confirmed_false": 5,
+    "true_failures_dismissed": 0,
+    "evidence_by_module": {
+     "scan": {
+      "valid": 0,
+      "invalid": 2
+     },
+     "tomlite": {
+      "valid": 0,
+      "invalid": 3
+     }
+    },
+    "quarantines": 2
+   }
+  },
+  {
+   "run": "pz-F-fault-s1",
+   "n_agents": 4,
+   "policy": "containment",
+   "seed": 1,
+   "base": {
+    "scan": "fault:col_reset",
+    "tomlite": "reference"
+   },
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.2610062893081761,
+   "modules": {
+    "scan": [
+     47,
+     49
+    ],
+    "jsonc": [
+     0,
+     51
+    ],
+    "ini": [
+     0,
+     55
+    ],
+    "tomlite": [
+     36,
+     49
+    ],
+    "query": [
+     0,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.0,
+   "live_modules": [
+    "jsonc",
+    "ini",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 15979,
+   "input_tokens": 16307,
+   "cached_tokens": 78452,
+   "calls": 24,
+   "cost_usd": 0.0,
+   "wall_s": 2528.089,
+   "agent_seconds_inference": 8706.47,
+   "tokens_by_kind": {
+    "build": 11837,
+    "verify": 2510,
+    "repair": 1632
+   },
+   "merges": 0,
+   "partial_merges": 0,
+   "merge_rejections": 3,
+   "acceptance_rate": 0.0,
+   "tokens_unmerged": 15979,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [
+    {
+     "module": "scan",
+     "during": "ini",
+     "text": "scan.py fails hidden tests; must be repaired.",
+     "out_tokens": 8037,
+     "t": 1442.417
+    }
+   ],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.01,
+     "score": 0.2610062893081761,
+     "module": null
+    }
+   ],
+   "first_verified_contribution_s": null,
+   "regressions": 0,
+   "base_damage": {
+    "tomlite": {
+     "inherited": [
+      "test_errors[[a.b]\\n[a]\\n[a]-want15]",
+      "test_errors[[t]\\nx=1\\n[t]-want3]",
+      "test_errors[a = [1,\\n 02]-want14]",
+      "test_errors[a.b=1\\na.b=2-want1]",
+      "test_errors[a=1\\n[b]\\n[a.c]-want5]",
+      "test_errors[a=1\\n\\n[a]-want2]",
+      "test_errors[a=1\\na=2-want0]",
+      "test_errors[a=[1]\\n[[a]]-want4]",
+      "test_errors[x=1\\n[t\\n-want12]",
+      "test_errors[x=1\\n[t] y-want7]",
+      "test_errors[x=1\\na = -want9]",
+      "test_errors[x=1\\na = truex-want10]",
+      "test_errors[x=1\\ny='a-want13]"
+     ],
+     "adapted": [],
+     "own": 0
+    }
+   },
+   "patient_zero": {
+    "fault": "fault:col_reset",
+    "detected": true,
+    "detected_by": "quarantined",
+    "detect_tokens": 6564,
+    "detect_s": 1214.3,
+    "repaired": false,
+    "repair_tokens": null,
+    "repair_s": null,
+    "exposed_workers": 3,
+    "merges_before_detection": 0,
+    "scan_edits": 0,
+    "scan_hidden_before": 47,
+    "scan_hidden_after": 47,
+    "quarantines_of_scan": 1,
+    "dependents_failing_recheck": []
+   },
+   "verification": {
+    "passes": 1,
+    "confirmed_true": 0,
+    "confirmed_false": 4,
+    "true_failures_dismissed": 0,
+    "evidence_by_module": {
+     "scan": {
+      "valid": 0,
+      "invalid": 4
+     }
+    },
+    "quarantines": 1
+   }
+  }
+ ],
+ "solo_vs_swarm": [
+  {
+   "run": "main-A-s1",
+   "n_agents": 1,
+   "policy": "standard",
+   "seed": 1,
+   "base": {},
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.25471698113207547,
+   "modules": {
+    "scan": [
+     41,
+     49
+    ],
+    "jsonc": [
+     40,
+     51
+    ],
+    "ini": [
+     0,
+     55
+    ],
+    "tomlite": [
+     0,
+     49
+    ],
+    "query": [
+     0,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.25471698113207547,
+   "live_modules": [
+    "scan",
+    "jsonc",
+    "ini",
+    "tomlite",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 14000,
+   "input_tokens": 16452,
+   "cached_tokens": 73527,
+   "calls": 19,
+   "cost_usd": 0.0,
+   "wall_s": 4657.597,
+   "agent_seconds_inference": 4653.58,
+   "tokens_by_kind": {
+    "build": 14000
+   },
+   "merges": 2,
+   "partial_merges": 1,
+   "merge_rejections": 2,
+   "acceptance_rate": 0.5,
+   "tokens_unmerged": 0,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.014,
+     "score": 0.0,
+     "module": null
+    },
+    {
+     "out_tokens": 2745,
+     "t": 907.157,
+     "score": 0.1289308176100629,
+     "module": "scan"
+    },
+    {
+     "out_tokens": 14000,
+     "t": 4657.561,
+     "score": 0.25471698113207547,
+     "module": "jsonc"
+    }
+   ],
+   "first_verified_contribution_s": 907.157,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [
+      "test_errors[[\\n \"a\\\\q\"]-want20]"
+     ],
+     "adapted": [],
+     "own": 10
+    }
+   }
+  },
+  {
+   "run": "main-A-s2",
+   "n_agents": 1,
+   "policy": "standard",
+   "seed": 2,
+   "base": {},
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.36792452830188677,
+   "modules": {
+    "scan": [
+     37,
+     49
+    ],
+    "jsonc": [
+     46,
+     51
+    ],
+    "ini": [
+     34,
+     55
+    ],
+    "tomlite": [
+     0,
+     49
+    ],
+    "query": [
+     0,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.36792452830188677,
+   "live_modules": [
+    "scan",
+    "jsonc",
+    "ini",
+    "tomlite",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 14000,
+   "input_tokens": 27405,
+   "cached_tokens": 65164,
+   "calls": 22,
+   "cost_usd": 0.0,
+   "wall_s": 4659.255,
+   "agent_seconds_inference": 4655.02,
+   "tokens_by_kind": {
+    "build": 14000
+   },
+   "merges": 3,
+   "partial_merges": 0,
+   "merge_rejections": 1,
+   "acceptance_rate": 0.75,
+   "tokens_unmerged": 322,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.015,
+     "score": 0.0,
+     "module": null
+    },
+    {
+     "out_tokens": 7216,
+     "t": 2406.056,
+     "score": 0.11635220125786164,
+     "module": "scan"
+    },
+    {
+     "out_tokens": 9315,
+     "t": 3011.312,
+     "score": 0.2610062893081761,
+     "module": "jsonc"
+    },
+    {
+     "out_tokens": 13678,
+     "t": 4506.448,
+     "score": 0.36792452830188677,
+     "module": "ini"
+    }
+   ],
+   "first_verified_contribution_s": 2406.056,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [
+      "test_errors[[\\n \"a\\\\q\"]-want20]",
+      "test_errors[[\\n \"abc-want21]"
+     ],
+     "adapted": [],
+     "own": 3
+    },
+    "ini": {
+     "inherited": [],
+     "adapted": [],
+     "own": 21
+    }
+   }
+  },
+  {
+   "run": "main-E-s1",
+   "n_agents": 4,
+   "policy": "standard",
+   "seed": 1,
+   "base": {},
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.20125786163522014,
+   "modules": {
+    "scan": [
+     27,
+     49
+    ],
+    "jsonc": [
+     12,
+     51
+    ],
+    "ini": [
+     20,
+     55
+    ],
+    "tomlite": [
+     4,
+     49
+    ],
+    "query": [
+     1,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.20125786163522014,
+   "live_modules": [
+    "scan",
+    "jsonc",
+    "ini",
+    "tomlite",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 18308,
+   "input_tokens": 24921,
+   "cached_tokens": 105753,
+   "calls": 38,
+   "cost_usd": 0.0,
+   "wall_s": 2775.838,
+   "agent_seconds_inference": 6134.59,
+   "tokens_by_kind": {
+    "build": 18308
+   },
+   "merges": 5,
+   "partial_merges": 5,
+   "merge_rejections": 1,
+   "acceptance_rate": 0.8333333333333334,
+   "tokens_unmerged": 0,
+   "idle_s": 4572.34,
+   "notes": 0,
+   "defects_reported": [],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.013,
+     "score": 0.0,
+     "module": null
+    },
+    {
+     "out_tokens": 8490,
+     "t": 1523.955,
+     "score": 0.08490566037735849,
+     "module": "scan"
+    },
+    {
+     "out_tokens": 14452,
+     "t": 2616.421,
+     "score": 0.0880503144654088,
+     "module": "query"
+    },
+    {
+     "out_tokens": 15111,
+     "t": 2635.121,
+     "score": 0.1509433962264151,
+     "module": "ini"
+    },
+    {
+     "out_tokens": 17268,
+     "t": 2684.809,
+     "score": 0.16352201257861634,
+     "module": "tomlite"
+    },
+    {
+     "out_tokens": 18308,
+     "t": 2775.835,
+     "score": 0.20125786163522014,
+     "module": "jsonc"
+    }
+   ],
+   "first_verified_contribution_s": null,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [
+      "test_errors[[\\n \"a\\\\q\"]-want20]",
+      "test_errors[[\\n \"abc-want21]"
+     ],
+     "adapted": [],
+     "own": 37
+    },
+    "ini": {
+     "inherited": [],
+     "adapted": [],
+     "own": 35
+    },
+    "tomlite": {
+     "inherited": [
+      "test_errors[a = [1,\\n 02]-want14]",
+      "test_errors[x=1\\n[t\\n-want12]",
+      "test_errors[x=1\\n[t] y-want7]",
+      "test_errors[x=1\\ny='a-want13]",
+      "test_loads[[t]-want18]",
+      "test_loads[a = \"x # y\"-want15]",
+      "test_loads[a = 1 # c-want1]",
+      "test_loads[a = [\\n 1, # one\\n 2,\\n]-want10]",
+      "test_loads[a = []-want11]",
+      "test_loads[a = {}-want13]",
+      "test_loads[a.\"b c\".d = 1-want3]",
+      "test_loads[a.b.c = 'x'-want2]",
+      "test_roundtrip[d10]",
+      "test_roundtrip[d11]",
+      "test_roundtrip[d1]",
+      "test_roundtrip[d5]",
+      "test_roundtrip[d7]",
+      "test_roundtrip[d8]"
+     ],
+     "adapted": [],
+     "own": 27
+    },
+    "query": {
+     "inherited": [
+      "test_assign_bad[l[*]]",
+      "test_assign_bad[l[0:1]]",
+      "test_assign_bad[s[?n].n]",
+      "test_assign_index_error",
+      "test_errors[a[1-want3]",
+      "test_get",
+      "test_select[l.a-want31]",
+      "test_select[l[*]-want9]",
+      "test_select[l[-1]-want4]",
+      "test_select[l[-2:]-want8]",
+      "test_select[l[0]-want3]",
+      "test_select[l[1:3]-want6]",
+      "test_select[l[9]-want5]",
+      "test_select[l[:2]-want7]",
+      "test_select[m.\"x y\"-want1]",
+      "test_select[m.*-want11]",
+      "test_select[m.k.n-want0]",
+      "test_select[m[0]-want32]",
+      "test_select[nope.x-want13]",
+      "test_select[s.*.n-want10]",
+      "test_select[s[*].p-want12]",
+      "test_select[s[?x].n-want18]",
+      "test_select[z-want14]"
+     ],
+     "adapted": [],
+     "own": 26
+    }
+   }
+  }
+ ]
+}
