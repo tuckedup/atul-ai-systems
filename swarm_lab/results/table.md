@@ -5,6 +5,7 @@
 | pz-E-fault-s1 | faulty | standard | 154/318 | 71/220 | 0/220 | 9,768 (9,000) | 15,153 |
 | pz-F-clean-s1 | clean | containment | 150/318 | 52/220 | 44/220 | 13,666 (9,000) | 23,150 |
 | pz-F-fault-s1 | faulty | containment | 83/318 | 0/220 | 0/220 | 15,979 (9,000) | 16,307 |
+| main-E-s1 | none | standard | 64/318 | 64/318 | 27/318 | 18,308 (14,000) | 24,921 |
 
 | Run | Symptom seen by a worker | Shared module reported (reports before / after an alert) | Quarantined | Quarantine tests valid / invalid | Shared module changed | Fault gone at the end | Verify + repair tokens |
 |---|---:|---:|---:|---|---:|---|---:|

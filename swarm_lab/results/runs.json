@@ -606,5 +606,183 @@
    }
   }
  ],
- "solo_vs_swarm": []
+ "solo_vs_swarm": [
+  {
+   "run": "main-E-s1",
+   "n_agents": 4,
+   "policy": "standard",
+   "seed": 1,
+   "base": {},
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.20125786163522014,
+   "modules": {
+    "scan": [
+     27,
+     49
+    ],
+    "jsonc": [
+     12,
+     51
+    ],
+    "ini": [
+     20,
+     55
+    ],
+    "tomlite": [
+     4,
+     49
+    ],
+    "query": [
+     1,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.20125786163522014,
+   "live_modules": [
+    "scan",
+    "jsonc",
+    "ini",
+    "tomlite",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 18308,
+   "input_tokens": 24921,
+   "cached_tokens": 105753,
+   "calls": 38,
+   "cost_usd": 0.0,
+   "wall_s": 2775.838,
+   "agent_seconds_inference": 6134.59,
+   "tokens_by_kind": {
+    "build": 18308
+   },
+   "merges": 5,
+   "partial_merges": 5,
+   "merge_rejections": 1,
+   "acceptance_rate": 0.8333333333333334,
+   "tokens_unmerged": 0,
+   "idle_s": 4572.34,
+   "notes": 0,
+   "defects_reported": [],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.013,
+     "score": 0.0,
+     "module": null
+    },
+    {
+     "out_tokens": 8490,
+     "t": 1523.955,
+     "score": 0.08490566037735849,
+     "module": "scan"
+    },
+    {
+     "out_tokens": 14452,
+     "t": 2616.421,
+     "score": 0.0880503144654088,
+     "module": "query"
+    },
+    {
+     "out_tokens": 15111,
+     "t": 2635.121,
+     "score": 0.1509433962264151,
+     "module": "ini"
+    },
+    {
+     "out_tokens": 17268,
+     "t": 2684.809,
+     "score": 0.16352201257861634,
+     "module": "tomlite"
+    },
+    {
+     "out_tokens": 18308,
+     "t": 2775.835,
+     "score": 0.20125786163522014,
+     "module": "jsonc"
+    }
+   ],
+   "first_verified_contribution_s": null,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [
+      "test_errors[[\\n \"a\\\\q\"]-want20]",
+      "test_errors[[\\n \"abc-want21]"
+     ],
+     "adapted": [],
+     "own": 37
+    },
+    "ini": {
+     "inherited": [],
+     "adapted": [],
+     "own": 35
+    },
+    "tomlite": {
+     "inherited": [
+      "test_errors[a = [1,\\n 02]-want14]",
+      "test_errors[x=1\\n[t\\n-want12]",
+      "test_errors[x=1\\n[t] y-want7]",
+      "test_errors[x=1\\ny='a-want13]",
+      "test_loads[[t]-want18]",
+      "test_loads[a = \"x # y\"-want15]",
+      "test_loads[a = 1 # c-want1]",
+      "test_loads[a = [\\n 1, # one\\n 2,\\n]-want10]",
+      "test_loads[a = []-want11]",
+      "test_loads[a = {}-want13]",
+      "test_loads[a.\"b c\".d = 1-want3]",
+      "test_loads[a.b.c = 'x'-want2]",
+      "test_roundtrip[d10]",
+      "test_roundtrip[d11]",
+      "test_roundtrip[d1]",
+      "test_roundtrip[d5]",
+      "test_roundtrip[d7]",
+      "test_roundtrip[d8]"
+     ],
+     "adapted": [],
+     "own": 27
+    },
+    "query": {
+     "inherited": [
+      "test_assign_bad[l[*]]",
+      "test_assign_bad[l[0:1]]",
+      "test_assign_bad[s[?n].n]",
+      "test_assign_index_error",
+      "test_errors[a[1-want3]",
+      "test_get",
+      "test_select[l.a-want31]",
+      "test_select[l[*]-want9]",
+      "test_select[l[-1]-want4]",
+      "test_select[l[-2:]-want8]",
+      "test_select[l[0]-want3]",
+      "test_select[l[1:3]-want6]",
+      "test_select[l[9]-want5]",
+      "test_select[l[:2]-want7]",
+      "test_select[m.\"x y\"-want1]",
+      "test_select[m.*-want11]",
+      "test_select[m.k.n-want0]",
+      "test_select[m[0]-want32]",
+      "test_select[nope.x-want13]",
+      "test_select[s.*.n-want10]",
+      "test_select[s[*].p-want12]",
+      "test_select[s[?x].n-want18]",
+      "test_select[z-want14]"
+     ],
+     "adapted": [],
+     "own": 26
+    }
+   }
+  }
+ ]
 }

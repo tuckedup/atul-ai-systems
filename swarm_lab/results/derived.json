@@ -1261,6 +1261,31 @@
      220
     ]
    }
+  },
+  "main-E-s1": {
+   "planned": 14000,
+   "used": 18308,
+   "overshoot": 4308,
+   "final": {
+    "all": [
+     64,
+     318
+    ],
+    "worker_authored": [
+     64,
+     318
+    ]
+   },
+   "within_plan": {
+    "all": [
+     27,
+     318
+    ],
+    "worker_authored": [
+     27,
+     318
+    ]
+   }
   }
  }
 }

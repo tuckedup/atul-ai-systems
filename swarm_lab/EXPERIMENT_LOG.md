@@ -11,6 +11,7 @@ Newest last. Times are UTC. "Real" means a real model produced it; mock runs app
 | 2026-12-21 23:16 | `pz-F-clean-s1` | Real | 150/318 overall, 52/220 worker-written. Two correct modules quarantined. See note 5 |
 | 2026-12-21 23:54 | `pz-E-clean-s1` | Real | 171/318 overall, 73/220 worker-written. No reports, no quarantine. Block 1 complete. See note 6 |
 | 2026-12-22 00:28 | Consensus study, gpt-oss-20b then Qwen3.5-9B | Real | 60 cases, 360 reviews, no unusable answers. Two reviewers agreed on 55 cases and were wrong on 14 of them. See note 7 |
+| 2026-12-22 01:40 | `main-E-s1`, four agents, empty repository | Real | 64/318, or 27/318 at the last merge within budget. 18,308 tokens of 14,000 planned. See note 8 |
 
 ## Notes
 **1. A worker met the fault and worked around it.** `pz-E-fault-s1`, trace events 18, 19, 23, 36, 37, 38. The JSON parser failed the visible test `test_error_on_second_line` (18, 19) only because of the planted fault: the same code passes that test on the correct base. The worker probed the shared scanner directly (23), then changed its own parser to report `col + 1` (36). The visible test passed (37) and the module was merged (38). `report_defect` was never called.
@@ -35,3 +36,5 @@ Four of the losses are the same tests on both bases. The fifth passes only while
 **7. Agreement was often wrong, but mostly where people disagree too.** Two independent gpt-oss-20b reviews agreed on 55 of 60 summaries, and 14 of those agreements contradict the reference label. A third agent told that both might be wrong corrected none of the 14. Before trusting that, I checked the labels: 11 of the 14 are on summaries whose human annotators did not agree with each other. Where annotators were unanimous, 3 of 34 agreements were wrong. Reading those three, two are clear misses by the reviewers (a garbled third sentence about B.B. King; "in the wake of the sale" for a sale still being negotiated). In the third, the reviewers object that the article never gives the age "17", which is true. No label was changed.
 
 No review policy beat a single review, and a rule that always answers "inconsistent" gets 43 of 60 against 44 for the single reviewer. On balanced accuracy the single reviewer is better than that rule (0.74 against 0.50).
+
+**8. Three of four agents waited for the shared base.** `main-E-s1` starts from an empty repository, and every other module needs `scan`. One worker spent 8,490 output tokens on it (61% of the plan) while three were idle, and it was accepted only as a partial module. Once the others could start, two of them opened with refusals ("I can't help with that") for an ordinary coding task: 14 such replies in the run. They cost few tokens but several minutes. All five merged modules are partial.
