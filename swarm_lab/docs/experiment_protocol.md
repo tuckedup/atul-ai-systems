@@ -48,3 +48,14 @@ Recorded after the pilot and before any main run:
 2. **Pilot stopped early** (one four-agent run, prompts v1, about 23 minutes) once it had exercised claiming, the sandbox, test feedback and recovery from a model refusal. It is kept in `traces/pilot/` and excluded from results.
 3. **Engine change v1 to v2.** A plain "done" message after passing tests now counts as a submit. In the pilot this wasted a call.
 4. **Execution order:** Patient Zero block 1, consensus, solo versus swarm, then Patient Zero blocks 2 and 3 until the 6-hour cap.
+
+Recorded while the queue was running, after Patient Zero block 1 had finished:
+
+5. **The compute cap is counted from 21:43 UTC and includes the pilot.** The queue script was replaced to enforce it and to add the second reviewer model, which the first script had left out. The order did not change. See note 3 in `EXPERIMENT_LOG.md`.
+6. **The token budget was not a hard limit.** Calls already in flight could overshoot it (`docs/limitations.md`, item 11). The engine was not changed between runs.
+7. **Added after seeing Patient Zero results, so exploratory:** the edit-history regrade, the valid/invalid evidence check on quarantine tests, and the split between reports made before and after an alert.
+
+Recorded after the consensus reviews had finished:
+
+8. **The label was described wrongly above.** `Factuality == 1.0` does not mean that all annotators marked every sentence factual. It closely follows a per-sentence majority vote (this rule reproduces 2,176 of 2,246 FRANK labels; unanimity reproduces 1,799). The labels used are the ones in the protocol's code. Only the description was wrong.
+9. **Added after seeing the consensus results, so exploratory:** the split by whether the human annotators were unanimous, balanced accuracy, and the always-inconsistent baseline.

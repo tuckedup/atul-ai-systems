@@ -54,6 +54,28 @@ def policies(cases: list[dict]) -> dict[str, list[tuple[str, int]]]:
     return out
 
 
+def balanced(verdicts: list[str], lab: list[str]) -> float | None:
+    per = [[v == y for v, y in zip(verdicts, lab, strict=True) if y == k] for k in FLIP]
+    return mean([mean(p) for p in per]) if all(per) else None
+
+
+def selective(cases: list[dict]) -> dict:
+    """H5. Gross corrections and new errors of each policy relative to the single review, not only the net change."""
+    lab, pol = [c["label"] for c in cases], policies(cases)
+    one = [v for v, _ in pol["single"]]
+    out = {}
+    for name in ("adjudicate_all", "disagreement_only", "disagreement_plus_risky_third_of_agreements"):
+        v = [x for x, _ in pol[name]]
+        out[name] = {"corrected": sum(a != y == b for a, b, y in zip(one, v, lab, strict=True)),
+                     "broken": sum(a == y != b for a, b, y in zip(one, v, lab, strict=True)),
+                     "output_tokens": sum(t for _, t in pol[name])}
+    full = out["adjudicate_all"]
+    for d in out.values():
+        d["share_of_full_corrections"] = ratio(d["corrected"], full["corrected"])
+        d["share_of_full_tokens"] = ratio(d["output_tokens"], full["output_tokens"])
+    return out
+
+
 def summarize(cases: list[dict]) -> dict:
     lab = [c["label"] for c in cases]
     pol = policies(cases)
@@ -65,7 +87,11 @@ def summarize(cases: list[dict]) -> dict:
         if name.startswith("_"):
             continue
         ok = [x == y for (x, _), y in zip(v, lab, strict=True)]
-        table[name] = {"accuracy": acc(v), "ci95": bootstrap(ok, mean), "errors": len(ok) - sum(ok), "output_tokens": sum(t for _, t in v)}
+        table[name] = {"accuracy": acc(v), "ci95": bootstrap(ok, mean), "balanced_accuracy": balanced([x for x, _ in v], lab),
+                       "errors": len(ok) - sum(ok), "output_tokens": sum(t for _, t in v)}
+    base = ["inconsistent"] * len(lab)      # no model: what the class balance alone gives
+    table["always_inconsistent_baseline"] = {"accuracy": lab.count("inconsistent") / len(lab), "ci95": None,
+                                             "balanced_accuracy": balanced(base, lab), "errors": lab.count("consistent"), "output_tokens": 0}
     rnd = [v for n, v in pol.items() if n.startswith("_")]
     table["disagreement_plus_random_third_of_agreements"] = {
         "accuracy": mean([acc(v) for v in rnd]), "ci95": None, "errors": mean([sum(x != y for (x, _), y in zip(v, lab, strict=True)) for v in rnd]),
@@ -97,7 +123,7 @@ def summarize(cases: list[dict]) -> dict:
         pairs["gptoss_r1_qwen"] = pair("r1", "qwen")
     unanimous = [i for i, c in enumerate(cases) if len({c[r]["verdict"] for r in ("r1", "r2", "r3")}) == 1]
     wrong = sum(cases[i]["r1"]["verdict"] != lab[i] for i in unanimous)
-    return {"cases": len(cases), "label_inconsistent": lab.count("inconsistent"), "policies": table, "pairs": pairs,
+    return {"cases": len(cases), "label_inconsistent": lab.count("inconsistent"), "policies": table, "pairs": pairs, "selective_review": selective(cases),
             "unanimous_of_3": {"cases": len(unanimous), "wrong": wrong, "wilson95": wilson(wrong, len(unanimous))},
             "abstentions": sum(c[r]["verdict"] == "abstain" for c in cases for r in ("r1", "r2", "r3", "reflect", "adjudicate"))}
 
@@ -106,12 +132,18 @@ def main() -> None:
     d = ROOT / "results" / "consensus"
     cases = load(sorted(d.glob("reviews*.jsonl")))
     out = {"all": summarize(cases), "by_source": {s: summarize(sub) for s in ("xsum", "cnndm") if len(sub := [c for c in cases if c["source"] == s]) >= 10}}
+    votes = json.loads((d / "label_votes.json").read_text())
+    out["by_annotators"] = {k: summarize([c for c in cases if votes[c["case"]]["unanimous"] == u]) for k, u in (("unanimous", True), ("split", False))}
     (d / "summary.json").write_text(json.dumps(out, indent=1))
     a = out["all"]
     print(a["cases"], "cases;", a["label_inconsistent"], "labelled inconsistent")
     for k, v in a["policies"].items():
-        print(f"{k:48s} acc {v['accuracy']:.3f} errors {v['errors']:.1f} tokens {v['output_tokens']:.0f}")
-    print(json.dumps(a["pairs"], indent=1)[:3000], a["unanimous_of_3"])
+        print(f"{k:48s} acc {v['accuracy']:.3f} balanced {v.get('balanced_accuracy') or float('nan'):.3f} errors {v['errors']:.1f} tokens {v['output_tokens']:.0f}")
+    for k, v in (("all", a), *out["by_annotators"].items(), *out["by_source"].items()):
+        p = v["pairs"]["gptoss_r1_r2"]
+        lo, hi = p["error_given_agreement_wilson95"]
+        print(f"{k:10s} n {v['cases']} wrong agreements {p['shared_errors']}/{p['agreements']} ({lo:.3f} to {hi:.3f}) phi {p['error_phi']}")
+    print(json.dumps(a["selective_review"]))
 
 
 if __name__ == "__main__":

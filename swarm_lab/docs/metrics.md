@@ -35,4 +35,6 @@ With F the faulty base, C the correct base, and M a finished downstream module:
 - **Error phi** = Pearson correlation of the two reviewers' binary error indicators. **kappa** is computed on verdicts.
 - **Effective reviewers** = n / (1 + (n-1) phi). Assumes one common pairwise correlation.
 - **Corrected / overturned consensus** = adjudicator fixes a wrong agreement / breaks a right one.
+- **Balanced accuracy** = mean of the accuracy on consistent and on inconsistent cases. The sample is 72% inconsistent, so plain accuracy flatters a reviewer that always objects.
+- **Unanimous annotators** = for every summary sentence, all FRANK annotators gave the same answer on whether it has an error.
 - Intervals resample cases (10,000). Repeated reviews of one case are never treated as independent cases.

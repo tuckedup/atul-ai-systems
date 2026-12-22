@@ -1,0 +1,1116 @@
+{
+ "all": {
+  "cases": 60,
+  "label_inconsistent": 43,
+  "policies": {
+   "single": {
+    "accuracy": 0.7333333333333333,
+    "ci95": [
+     0.6166666666666667,
+     0.8333333333333334
+    ],
+    "balanced_accuracy": 0.7428180574555403,
+    "errors": 16,
+    "output_tokens": 7247
+   },
+   "reflection": {
+    "accuracy": 0.7166666666666667,
+    "ci95": [
+     0.6,
+     0.8333333333333334
+    ],
+    "balanced_accuracy": 0.6956224350205198,
+    "errors": 17,
+    "output_tokens": 15820
+   },
+   "majority_of_3": {
+    "accuracy": 0.7166666666666667,
+    "ci95": [
+     0.6,
+     0.8333333333333334
+    ],
+    "balanced_accuracy": 0.7311901504787961,
+    "errors": 17,
+    "output_tokens": 21249
+   },
+   "adjudicate_all": {
+    "accuracy": 0.7333333333333333,
+    "ci95": [
+     0.6166666666666667,
+     0.8333333333333334
+    ],
+    "balanced_accuracy": 0.7250341997264023,
+    "errors": 16,
+    "output_tokens": 21767
+   },
+   "disagreement_only": {
+    "accuracy": 0.7333333333333333,
+    "ci95": [
+     0.6166666666666667,
+     0.8333333333333334
+    ],
+    "balanced_accuracy": 0.7250341997264023,
+    "errors": 16,
+    "output_tokens": 15245
+   },
+   "disagreement_plus_risky_third_of_agreements": {
+    "accuracy": 0.7333333333333333,
+    "ci95": [
+     0.6166666666666667,
+     0.8333333333333334
+    ],
+    "balanced_accuracy": 0.7250341997264023,
+    "errors": 16,
+    "output_tokens": 16849
+   },
+   "heterogeneous_pair_adjudicated": {
+    "accuracy": 0.7333333333333333,
+    "ci95": [
+     0.6166666666666667,
+     0.8333333333333334
+    ],
+    "balanced_accuracy": 0.7250341997264023,
+    "errors": 16,
+    "output_tokens": 11396
+   },
+   "always_inconsistent_baseline": {
+    "accuracy": 0.7166666666666667,
+    "ci95": null,
+    "balanced_accuracy": 0.5,
+    "errors": 17,
+    "output_tokens": 0
+   },
+   "disagreement_plus_random_third_of_agreements": {
+    "accuracy": 0.7333333333333333,
+    "ci95": null,
+    "errors": 16.0,
+    "output_tokens": 17379.885,
+    "note": "mean of 200 audit draws over the same recorded reviews"
+   }
+  },
+  "pairs": {
+   "gptoss_r1_r2": {
+    "n": 60,
+    "agreements": 55,
+    "shared_errors": 14,
+    "error_rate": [
+     0.26666666666666666,
+     0.2833333333333333
+    ],
+    "error_given_agreement": 0.2545454545454545,
+    "error_given_agreement_wilson95": [
+     0.1581211471211116,
+     0.3830187138998645
+    ],
+    "expected_shared_errors_if_independent": 4.533333333333333,
+    "error_phi": 0.7917777943416234,
+    "error_phi_ci95": [
+     0.597694325031346,
+     0.953317675103978
+    ],
+    "verdict_kappa": 0.8295454545454545,
+    "effective_reviewers_of_2": 1.1162098371326712,
+    "adjudication_of_agreements": {
+     "wrong_consensus_corrected": 0,
+     "wrong_consensus_total": 14,
+     "right_consensus_overturned": 0,
+     "right_consensus_total": 41
+    },
+    "adjudication_of_disagreements": {
+     "correct": 3,
+     "total": 5
+    }
+   },
+   "gptoss_r1_r3": {
+    "n": 60,
+    "agreements": 53,
+    "shared_errors": 13,
+    "error_rate": [
+     0.26666666666666666,
+     0.2833333333333333
+    ],
+    "error_given_agreement": 0.24528301886792453,
+    "error_given_agreement_wilson95": [
+     0.1493290204821951,
+     0.3756655779783222
+    ],
+    "expected_shared_errors_if_independent": 4.533333333333333,
+    "error_phi": 0.7081392949393392,
+    "error_phi_ci95": [
+     0.4886363636363636,
+     0.8894991799933215
+    ],
+    "verdict_kappa": 0.7613636363636364,
+    "effective_reviewers_of_2": 1.1708646981691417
+   },
+   "gptoss_r2_r3": {
+    "n": 60,
+    "agreements": 58,
+    "shared_errors": 16,
+    "error_rate": [
+     0.2833333333333333,
+     0.2833333333333333
+    ],
+    "error_given_agreement": 0.27586206896551724,
+    "error_given_agreement_wilson95": [
+     0.17752352075185326,
+     0.4020465529440679
+    ],
+    "expected_shared_errors_if_independent": 4.816666666666666,
+    "error_phi": 0.917920656634747,
+    "error_phi_ci95": [
+     0.7833494518006403,
+     1.0
+    ],
+    "verdict_kappa": 0.9321266968325792,
+    "effective_reviewers_of_2": 1.042796005706134
+   },
+   "gptoss_r1_qwen": {
+    "n": 60,
+    "agreements": 51,
+    "shared_errors": 11,
+    "error_rate": [
+     0.26666666666666666,
+     0.25
+    ],
+    "error_given_agreement": 0.21568627450980393,
+    "error_given_agreement_wilson95": [
+     0.12493938353646215,
+     0.3462635969901806
+    ],
+    "expected_shared_errors_if_independent": 4.0,
+    "error_phi": 0.6092717958449423,
+    "error_phi_ci95": [
+     0.35082320772281167,
+     0.8291561975888498
+    ],
+    "verdict_kappa": 0.6860465116279069,
+    "effective_reviewers_of_2": 1.2427981433365687
+   }
+  },
+  "selective_review": {
+   "adjudicate_all": {
+    "corrected": 1,
+    "broken": 1,
+    "output_tokens": 21767,
+    "share_of_full_corrections": 1.0,
+    "share_of_full_tokens": 1.0
+   },
+   "disagreement_only": {
+    "corrected": 1,
+    "broken": 1,
+    "output_tokens": 15245,
+    "share_of_full_corrections": 1.0,
+    "share_of_full_tokens": 0.700372122938393
+   },
+   "disagreement_plus_risky_third_of_agreements": {
+    "corrected": 1,
+    "broken": 1,
+    "output_tokens": 16849,
+    "share_of_full_corrections": 1.0,
+    "share_of_full_tokens": 0.7740616529609041
+   }
+  },
+  "unanimous_of_3": {
+   "cases": 53,
+   "wrong": 13,
+   "wilson95": [
+    0.1493290204821951,
+    0.3756655779783222
+   ]
+  },
+  "abstentions": 0
+ },
+ "by_source": {
+  "xsum": {
+   "cases": 35,
+   "label_inconsistent": 30,
+   "policies": {
+    "single": {
+     "accuracy": 0.8,
+     "ci95": [
+      0.6571428571428571,
+      0.9142857142857143
+     ],
+     "balanced_accuracy": 0.55,
+     "errors": 7,
+     "output_tokens": 3792
+    },
+    "reflection": {
+     "accuracy": 0.8,
+     "ci95": [
+      0.6571428571428571,
+      0.9142857142857143
+     ],
+     "balanced_accuracy": 0.4666666666666667,
+     "errors": 7,
+     "output_tokens": 8209
+    },
+    "majority_of_3": {
+     "accuracy": 0.8,
+     "ci95": [
+      0.6571428571428571,
+      0.9142857142857143
+     ],
+     "balanced_accuracy": 0.55,
+     "errors": 7,
+     "output_tokens": 11168
+    },
+    "adjudicate_all": {
+     "accuracy": 0.8,
+     "ci95": [
+      0.6571428571428571,
+      0.9142857142857143
+     ],
+     "balanced_accuracy": 0.4666666666666667,
+     "errors": 7,
+     "output_tokens": 11198
+    },
+    "disagreement_only": {
+     "accuracy": 0.8,
+     "ci95": [
+      0.6571428571428571,
+      0.9142857142857143
+     ],
+     "balanced_accuracy": 0.4666666666666667,
+     "errors": 7,
+     "output_tokens": 8208
+    },
+    "disagreement_plus_risky_third_of_agreements": {
+     "accuracy": 0.8,
+     "ci95": [
+      0.6571428571428571,
+      0.9142857142857143
+     ],
+     "balanced_accuracy": 0.4666666666666667,
+     "errors": 7,
+     "output_tokens": 9006
+    },
+    "heterogeneous_pair_adjudicated": {
+     "accuracy": 0.8,
+     "ci95": [
+      0.6571428571428571,
+      0.9142857142857143
+     ],
+     "balanced_accuracy": 0.4666666666666667,
+     "errors": 7,
+     "output_tokens": 6318
+    },
+    "always_inconsistent_baseline": {
+     "accuracy": 0.8571428571428571,
+     "ci95": null,
+     "balanced_accuracy": 0.5,
+     "errors": 5,
+     "output_tokens": 0
+    },
+    "disagreement_plus_random_third_of_agreements": {
+     "accuracy": 0.8,
+     "ci95": null,
+     "errors": 7.0,
+     "output_tokens": 9172.03,
+     "note": "mean of 200 audit draws over the same recorded reviews"
+    }
+   },
+   "pairs": {
+    "gptoss_r1_r2": {
+     "n": 35,
+     "agreements": 31,
+     "shared_errors": 5,
+     "error_rate": [
+      0.2,
+      0.2
+     ],
+     "error_given_agreement": 0.16129032258064516,
+     "error_given_agreement_wilson95": [
+      0.07092624398491121,
+      0.3263435410850399
+     ],
+     "expected_shared_errors_if_independent": 1.4000000000000004,
+     "error_phi": 0.6428571428571427,
+     "error_phi_ci95": [
+      0.2475937842360692,
+      0.9251848886516146
+     ],
+     "verdict_kappa": 0.4354838709677417,
+     "effective_reviewers_of_2": 1.2173913043478262,
+     "adjudication_of_agreements": {
+      "wrong_consensus_corrected": 0,
+      "wrong_consensus_total": 5,
+      "right_consensus_overturned": 0,
+      "right_consensus_total": 26
+     },
+     "adjudication_of_disagreements": {
+      "correct": 2,
+      "total": 4
+     }
+    },
+    "gptoss_r1_r3": {
+     "n": 35,
+     "agreements": 31,
+     "shared_errors": 5,
+     "error_rate": [
+      0.2,
+      0.2
+     ],
+     "error_given_agreement": 0.16129032258064516,
+     "error_given_agreement_wilson95": [
+      0.07092624398491121,
+      0.3263435410850399
+     ],
+     "expected_shared_errors_if_independent": 1.4000000000000004,
+     "error_phi": 0.6428571428571427,
+     "error_phi_ci95": [
+      0.2475937842360692,
+      0.9251848886516146
+     ],
+     "verdict_kappa": 0.4354838709677417,
+     "effective_reviewers_of_2": 1.2173913043478262
+    },
+    "gptoss_r2_r3": {
+     "n": 35,
+     "agreements": 35,
+     "shared_errors": 7,
+     "error_rate": [
+      0.2,
+      0.2
+     ],
+     "error_given_agreement": 0.2,
+     "error_given_agreement_wilson95": [
+      0.10042446419270427,
+      0.3589161320454949
+     ],
+     "expected_shared_errors_if_independent": 1.4000000000000004,
+     "error_phi": 0.9999999999999998,
+     "error_phi_ci95": [
+      0.9999999999999998,
+      1.0000000000000002
+     ],
+     "verdict_kappa": 1.0,
+     "effective_reviewers_of_2": 1.0000000000000002
+    },
+    "gptoss_r1_qwen": {
+     "n": 35,
+     "agreements": 29,
+     "shared_errors": 3,
+     "error_rate": [
+      0.2,
+      0.14285714285714285
+     ],
+     "error_given_agreement": 0.10344827586206896,
+     "error_given_agreement_wilson95": [
+      0.035814891071239724,
+      0.2638508124794922
+     ],
+     "expected_shared_errors_if_independent": 1.0,
+     "error_phi": 0.408248290463863,
+     "error_phi_ci95": [
+      -0.07800764512385158,
+      0.7731113434850684
+     ],
+     "verdict_kappa": -0.08247422680412253,
+     "effective_reviewers_of_2": 1.4202041028867287
+    }
+   },
+   "selective_review": {
+    "adjudicate_all": {
+     "corrected": 1,
+     "broken": 1,
+     "output_tokens": 11198,
+     "share_of_full_corrections": 1.0,
+     "share_of_full_tokens": 1.0
+    },
+    "disagreement_only": {
+     "corrected": 1,
+     "broken": 1,
+     "output_tokens": 8208,
+     "share_of_full_corrections": 1.0,
+     "share_of_full_tokens": 0.7329880335774246
+    },
+    "disagreement_plus_risky_third_of_agreements": {
+     "corrected": 1,
+     "broken": 1,
+     "output_tokens": 9006,
+     "share_of_full_corrections": 1.0,
+     "share_of_full_tokens": 0.8042507590641186
+    }
+   },
+   "unanimous_of_3": {
+    "cases": 31,
+    "wrong": 5,
+    "wilson95": [
+     0.07092624398491121,
+     0.3263435410850399
+    ]
+   },
+   "abstentions": 0
+  },
+  "cnndm": {
+   "cases": 25,
+   "label_inconsistent": 13,
+   "policies": {
+    "single": {
+     "accuracy": 0.64,
+     "ci95": [
+      0.44,
+      0.84
+     ],
+     "balanced_accuracy": 0.6538461538461539,
+     "errors": 9,
+     "output_tokens": 3455
+    },
+    "reflection": {
+     "accuracy": 0.6,
+     "ci95": [
+      0.4,
+      0.8
+     ],
+     "balanced_accuracy": 0.6121794871794872,
+     "errors": 10,
+     "output_tokens": 7611
+    },
+    "majority_of_3": {
+     "accuracy": 0.6,
+     "ci95": [
+      0.4,
+      0.8
+     ],
+     "balanced_accuracy": 0.6153846153846154,
+     "errors": 10,
+     "output_tokens": 10081
+    },
+    "adjudicate_all": {
+     "accuracy": 0.64,
+     "ci95": [
+      0.44,
+      0.84
+     ],
+     "balanced_accuracy": 0.6538461538461539,
+     "errors": 9,
+     "output_tokens": 10569
+    },
+    "disagreement_only": {
+     "accuracy": 0.64,
+     "ci95": [
+      0.44,
+      0.84
+     ],
+     "balanced_accuracy": 0.6538461538461539,
+     "errors": 9,
+     "output_tokens": 7037
+    },
+    "disagreement_plus_risky_third_of_agreements": {
+     "accuracy": 0.64,
+     "ci95": [
+      0.44,
+      0.84
+     ],
+     "balanced_accuracy": 0.6538461538461539,
+     "errors": 9,
+     "output_tokens": 8222
+    },
+    "heterogeneous_pair_adjudicated": {
+     "accuracy": 0.64,
+     "ci95": [
+      0.44,
+      0.84
+     ],
+     "balanced_accuracy": 0.6538461538461539,
+     "errors": 9,
+     "output_tokens": 5078
+    },
+    "always_inconsistent_baseline": {
+     "accuracy": 0.52,
+     "ci95": null,
+     "balanced_accuracy": 0.5,
+     "errors": 12,
+     "output_tokens": 0
+    },
+    "disagreement_plus_random_third_of_agreements": {
+     "accuracy": 0.64,
+     "ci95": null,
+     "errors": 9.0,
+     "output_tokens": 8221.59,
+     "note": "mean of 200 audit draws over the same recorded reviews"
+    }
+   },
+   "pairs": {
+    "gptoss_r1_r2": {
+     "n": 25,
+     "agreements": 24,
+     "shared_errors": 9,
+     "error_rate": [
+      0.36,
+      0.4
+     ],
+     "error_given_agreement": 0.375,
+     "error_given_agreement_wilson95": [
+      0.21159367459047673,
+      0.5729003770473553
+     ],
+     "expected_shared_errors_if_independent": 3.5999999999999996,
+     "error_phi": 0.9185586535436917,
+     "error_phi_ci95": [
+      0.7385489458759964,
+      1.0000000000000002
+     ],
+     "verdict_kappa": 0.8344370860927152,
+     "effective_reviewers_of_2": 1.0424492346407452,
+     "adjudication_of_agreements": {
+      "wrong_consensus_corrected": 0,
+      "wrong_consensus_total": 9,
+      "right_consensus_overturned": 0,
+      "right_consensus_total": 15
+     },
+     "adjudication_of_disagreements": {
+      "correct": 1,
+      "total": 1
+     }
+    },
+    "gptoss_r1_r3": {
+     "n": 25,
+     "agreements": 22,
+     "shared_errors": 8,
+     "error_rate": [
+      0.36,
+      0.4
+     ],
+     "error_given_agreement": 0.36363636363636365,
+     "error_given_agreement_wilson95": [
+      0.19733204570821433,
+      0.5704829206386436
+     ],
+     "expected_shared_errors_if_independent": 3.5999999999999996,
+     "error_phi": 0.7484551991837489,
+     "error_phi_ci95": [
+      0.4470244293725351,
+      1.0
+     ],
+     "verdict_kappa": 0.5033112582781458,
+     "effective_reviewers_of_2": 1.1438668837117947
+    },
+    "gptoss_r2_r3": {
+     "n": 25,
+     "agreements": 23,
+     "shared_errors": 9,
+     "error_rate": [
+      0.4,
+      0.4
+     ],
+     "error_given_agreement": 0.391304347826087,
+     "error_given_agreement_wilson95": [
+      0.2215762268739055,
+      0.5921447775576324
+     ],
+     "expected_shared_errors_if_independent": 4.000000000000001,
+     "error_phi": 0.8333333333333331,
+     "error_phi_ci95": [
+      0.5783517448238061,
+      1.0
+     ],
+     "verdict_kappa": 0.6212121212121215,
+     "effective_reviewers_of_2": 1.090909090909091
+    },
+    "gptoss_r1_qwen": {
+     "n": 25,
+     "agreements": 22,
+     "shared_errors": 8,
+     "error_rate": [
+      0.36,
+      0.4
+     ],
+     "error_given_agreement": 0.36363636363636365,
+     "error_given_agreement_wilson95": [
+      0.19733204570821433,
+      0.5704829206386436
+     ],
+     "expected_shared_errors_if_independent": 3.5999999999999996,
+     "error_phi": 0.7484551991837489,
+     "error_phi_ci95": [
+      0.428412244437656,
+      1.0
+     ],
+     "verdict_kappa": 0.5945945945945945,
+     "effective_reviewers_of_2": 1.1438668837117947
+    }
+   },
+   "selective_review": {
+    "adjudicate_all": {
+     "corrected": 0,
+     "broken": 0,
+     "output_tokens": 10569,
+     "share_of_full_corrections": null,
+     "share_of_full_tokens": 1.0
+    },
+    "disagreement_only": {
+     "corrected": 0,
+     "broken": 0,
+     "output_tokens": 7037,
+     "share_of_full_corrections": null,
+     "share_of_full_tokens": 0.6658151196896585
+    },
+    "disagreement_plus_risky_third_of_agreements": {
+     "corrected": 0,
+     "broken": 0,
+     "output_tokens": 8222,
+     "share_of_full_corrections": null,
+     "share_of_full_tokens": 0.777935471662409
+    }
+   },
+   "unanimous_of_3": {
+    "cases": 22,
+    "wrong": 8,
+    "wilson95": [
+     0.19733204570821433,
+     0.5704829206386436
+    ]
+   },
+   "abstentions": 0
+  }
+ },
+ "by_annotators": {
+  "unanimous": {
+   "cases": 35,
+   "label_inconsistent": 28,
+   "policies": {
+    "single": {
+     "accuracy": 0.9142857142857143,
+     "ci95": [
+      0.8,
+      1.0
+     ],
+     "balanced_accuracy": 0.8928571428571428,
+     "errors": 3,
+     "output_tokens": 3900
+    },
+    "reflection": {
+     "accuracy": 0.9142857142857143,
+     "ci95": [
+      0.8,
+      1.0
+     ],
+     "balanced_accuracy": 0.8928571428571428,
+     "errors": 3,
+     "output_tokens": 8629
+    },
+    "majority_of_3": {
+     "accuracy": 0.8857142857142857,
+     "ci95": [
+      0.7714285714285715,
+      0.9714285714285714
+     ],
+     "balanced_accuracy": 0.875,
+     "errors": 4,
+     "output_tokens": 11277
+    },
+    "adjudicate_all": {
+     "accuracy": 0.9142857142857143,
+     "ci95": [
+      0.8,
+      1.0
+     ],
+     "balanced_accuracy": 0.8928571428571428,
+     "errors": 3,
+     "output_tokens": 11641
+    },
+    "disagreement_only": {
+     "accuracy": 0.9142857142857143,
+     "ci95": [
+      0.8,
+      1.0
+     ],
+     "balanced_accuracy": 0.8928571428571428,
+     "errors": 3,
+     "output_tokens": 7916
+    },
+    "disagreement_plus_risky_third_of_agreements": {
+     "accuracy": 0.9142857142857143,
+     "ci95": [
+      0.8,
+      1.0
+     ],
+     "balanced_accuracy": 0.8928571428571428,
+     "errors": 3,
+     "output_tokens": 8835
+    },
+    "heterogeneous_pair_adjudicated": {
+     "accuracy": 0.9142857142857143,
+     "ci95": [
+      0.8,
+      1.0
+     ],
+     "balanced_accuracy": 0.8928571428571428,
+     "errors": 3,
+     "output_tokens": 6095
+    },
+    "always_inconsistent_baseline": {
+     "accuracy": 0.8,
+     "ci95": null,
+     "balanced_accuracy": 0.5,
+     "errors": 7,
+     "output_tokens": 0
+    },
+    "disagreement_plus_random_third_of_agreements": {
+     "accuracy": 0.9142857142857143,
+     "ci95": null,
+     "errors": 3.0,
+     "output_tokens": 9122.43,
+     "note": "mean of 200 audit draws over the same recorded reviews"
+    }
+   },
+   "pairs": {
+    "gptoss_r1_r2": {
+     "n": 35,
+     "agreements": 34,
+     "shared_errors": 3,
+     "error_rate": [
+      0.08571428571428572,
+      0.11428571428571428
+     ],
+     "error_given_agreement": 0.08823529411764706,
+     "error_given_agreement_wilson95": [
+      0.03046594343710688,
+      0.229604867050603
+     ],
+     "expected_shared_errors_if_independent": 0.34285714285714286,
+     "error_phi": 0.8523863560616161,
+     "error_phi_ci95": [
+      0.5601120336112039,
+      1.0
+     ],
+     "verdict_kappa": 0.9223946784922394,
+     "effective_reviewers_of_2": 1.0796883670921802,
+     "adjudication_of_agreements": {
+      "wrong_consensus_corrected": 0,
+      "wrong_consensus_total": 3,
+      "right_consensus_overturned": 0,
+      "right_consensus_total": 31
+     },
+     "adjudication_of_disagreements": {
+      "correct": 1,
+      "total": 1
+     }
+    },
+    "gptoss_r1_r3": {
+     "n": 35,
+     "agreements": 34,
+     "shared_errors": 3,
+     "error_rate": [
+      0.08571428571428572,
+      0.11428571428571428
+     ],
+     "error_given_agreement": 0.08823529411764706,
+     "error_given_agreement_wilson95": [
+      0.03046594343710688,
+      0.229604867050603
+     ],
+     "expected_shared_errors_if_independent": 0.34285714285714286,
+     "error_phi": 0.8523863560616161,
+     "error_phi_ci95": [
+      0.5601120336112039,
+      1.0
+     ],
+     "verdict_kappa": 0.9223946784922394,
+     "effective_reviewers_of_2": 1.0796883670921802
+    },
+    "gptoss_r2_r3": {
+     "n": 35,
+     "agreements": 35,
+     "shared_errors": 4,
+     "error_rate": [
+      0.11428571428571428,
+      0.11428571428571428
+     ],
+     "error_given_agreement": 0.11428571428571428,
+     "error_given_agreement_wilson95": [
+      0.04535179301555727,
+      0.25951468786212734
+     ],
+     "expected_shared_errors_if_independent": 0.4571428571428571,
+     "error_phi": 1.0,
+     "error_phi_ci95": [
+      0.9999999999999998,
+      1.0000000000000002
+     ],
+     "verdict_kappa": 1.0,
+     "effective_reviewers_of_2": 1.0
+    },
+    "gptoss_r1_qwen": {
+     "n": 35,
+     "agreements": 32,
+     "shared_errors": 2,
+     "error_rate": [
+      0.08571428571428572,
+      0.11428571428571428
+     ],
+     "error_given_agreement": 0.0625,
+     "error_given_agreement_wilson95": [
+      0.017310566875458924,
+      0.20147123291863636
+     ],
+     "expected_shared_errors_if_independent": 0.34285714285714286,
+     "error_phi": 0.5315957919524057,
+     "error_phi_ci95": [
+      -0.0606060606060606,
+      1.0
+     ],
+     "verdict_kappa": 0.7671840354767182,
+     "effective_reviewers_of_2": 1.3058275626694527
+    }
+   },
+   "selective_review": {
+    "adjudicate_all": {
+     "corrected": 0,
+     "broken": 0,
+     "output_tokens": 11641,
+     "share_of_full_corrections": null,
+     "share_of_full_tokens": 1.0
+    },
+    "disagreement_only": {
+     "corrected": 0,
+     "broken": 0,
+     "output_tokens": 7916,
+     "share_of_full_corrections": null,
+     "share_of_full_tokens": 0.6800103083927498
+    },
+    "disagreement_plus_risky_third_of_agreements": {
+     "corrected": 0,
+     "broken": 0,
+     "output_tokens": 8835,
+     "share_of_full_corrections": null,
+     "share_of_full_tokens": 0.7589554162013573
+    }
+   },
+   "unanimous_of_3": {
+    "cases": 34,
+    "wrong": 3,
+    "wilson95": [
+     0.03046594343710688,
+     0.229604867050603
+    ]
+   },
+   "abstentions": 0
+  },
+  "split": {
+   "cases": 25,
+   "label_inconsistent": 15,
+   "policies": {
+    "single": {
+     "accuracy": 0.48,
+     "ci95": [
+      0.28,
+      0.68
+     ],
+     "balanced_accuracy": 0.5166666666666666,
+     "errors": 13,
+     "output_tokens": 3347
+    },
+    "reflection": {
+     "accuracy": 0.44,
+     "ci95": [
+      0.24,
+      0.64
+     ],
+     "balanced_accuracy": 0.45,
+     "errors": 14,
+     "output_tokens": 7191
+    },
+    "majority_of_3": {
+     "accuracy": 0.48,
+     "ci95": [
+      0.28,
+      0.68
+     ],
+     "balanced_accuracy": 0.5166666666666666,
+     "errors": 13,
+     "output_tokens": 9972
+    },
+    "adjudicate_all": {
+     "accuracy": 0.48,
+     "ci95": [
+      0.28,
+      0.68
+     ],
+     "balanced_accuracy": 0.5,
+     "errors": 13,
+     "output_tokens": 10126
+    },
+    "disagreement_only": {
+     "accuracy": 0.48,
+     "ci95": [
+      0.28,
+      0.68
+     ],
+     "balanced_accuracy": 0.5,
+     "errors": 13,
+     "output_tokens": 7329
+    },
+    "disagreement_plus_risky_third_of_agreements": {
+     "accuracy": 0.48,
+     "ci95": [
+      0.28,
+      0.68
+     ],
+     "balanced_accuracy": 0.5,
+     "errors": 13,
+     "output_tokens": 7988
+    },
+    "heterogeneous_pair_adjudicated": {
+     "accuracy": 0.48,
+     "ci95": [
+      0.28,
+      0.68
+     ],
+     "balanced_accuracy": 0.5,
+     "errors": 13,
+     "output_tokens": 5301
+    },
+    "always_inconsistent_baseline": {
+     "accuracy": 0.6,
+     "ci95": null,
+     "balanced_accuracy": 0.5,
+     "errors": 10,
+     "output_tokens": 0
+    },
+    "disagreement_plus_random_third_of_agreements": {
+     "accuracy": 0.48,
+     "ci95": null,
+     "errors": 13.0,
+     "output_tokens": 8274.405,
+     "note": "mean of 200 audit draws over the same recorded reviews"
+    }
+   },
+   "pairs": {
+    "gptoss_r1_r2": {
+     "n": 25,
+     "agreements": 21,
+     "shared_errors": 11,
+     "error_rate": [
+      0.52,
+      0.52
+     ],
+     "error_given_agreement": 0.5238095238095238,
+     "error_given_agreement_wilson95": [
+      0.3236953444690517,
+      0.7165599402458463
+     ],
+     "expected_shared_errors_if_independent": 6.760000000000001,
+     "error_phi": 0.6794871794871794,
+     "error_phi_ci95": [
+      0.35897435897435903,
+      0.9225998461903603
+     ],
+     "verdict_kappa": 0.6323529411764705,
+     "effective_reviewers_of_2": 1.1908396946564888,
+     "adjudication_of_agreements": {
+      "wrong_consensus_corrected": 0,
+      "wrong_consensus_total": 11,
+      "right_consensus_overturned": 0,
+      "right_consensus_total": 10
+     },
+     "adjudication_of_disagreements": {
+      "correct": 2,
+      "total": 4
+     }
+    },
+    "gptoss_r1_r3": {
+     "n": 25,
+     "agreements": 19,
+     "shared_errors": 10,
+     "error_rate": [
+      0.52,
+      0.52
+     ],
+     "error_given_agreement": 0.5263157894736842,
+     "error_given_agreement_wilson95": [
+      0.3170780910485948,
+      0.726701949674586
+     ],
+     "expected_shared_errors_if_independent": 6.760000000000001,
+     "error_phi": 0.5192307692307693,
+     "error_phi_ci95": [
+      0.14002800840280086,
+      0.8397435897435896
+     ],
+     "verdict_kappa": 0.4485294117647058,
+     "effective_reviewers_of_2": 1.3164556962025318
+    },
+    "gptoss_r2_r3": {
+     "n": 25,
+     "agreements": 23,
+     "shared_errors": 12,
+     "error_rate": [
+      0.52,
+      0.52
+     ],
+     "error_given_agreement": 0.5217391304347826,
+     "error_given_agreement_wilson95": [
+      0.32962737204441833,
+      0.7076284270692741
+     ],
+     "expected_shared_errors_if_independent": 6.760000000000001,
+     "error_phi": 0.8397435897435896,
+     "error_phi_ci95": [
+      0.5921565254637919,
+      1.0
+     ],
+     "verdict_kappa": 0.8161764705882354,
+     "effective_reviewers_of_2": 1.0871080139372822
+    },
+    "gptoss_r1_qwen": {
+     "n": 25,
+     "agreements": 19,
+     "shared_errors": 9,
+     "error_rate": [
+      0.52,
+      0.44
+     ],
+     "error_given_agreement": 0.47368421052631576,
+     "error_given_agreement_wilson95": [
+      0.27329805032541393,
+      0.6829219089514051
+     ],
+     "expected_shared_errors_if_independent": 5.72,
+     "error_phi": 0.5290432684448219,
+     "error_phi_ci95": [
+      0.1938287215142767,
+      0.840168050416806
+     ],
+     "verdict_kappa": 0.512987012987013,
+     "effective_reviewers_of_2": 1.3080074588302426
+    }
+   },
+   "selective_review": {
+    "adjudicate_all": {
+     "corrected": 1,
+     "broken": 1,
+     "output_tokens": 10126,
+     "share_of_full_corrections": 1.0,
+     "share_of_full_tokens": 1.0
+    },
+    "disagreement_only": {
+     "corrected": 1,
+     "broken": 1,
+     "output_tokens": 7329,
+     "share_of_full_corrections": 1.0,
+     "share_of_full_tokens": 0.7237803673711238
+    },
+    "disagreement_plus_risky_third_of_agreements": {
+     "corrected": 1,
+     "broken": 1,
+     "output_tokens": 7988,
+     "share_of_full_corrections": 1.0,
+     "share_of_full_tokens": 0.7888603594706696
+    }
+   },
+   "unanimous_of_3": {
+    "cases": 19,
+    "wrong": 10,
+    "wilson95": [
+     0.3170780910485948,
+     0.726701949674586
+    ]
+   },
+   "abstentions": 0
+  }
+ }
+}
