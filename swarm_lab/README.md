@@ -2,7 +2,7 @@
 
 **When a shared mistake is found and fixed, how much of the work built on it stays broken?**
 
-SwarmLab runs a real swarm of open-weight agents on a multi-module coding task, plants a silent fault in a module they all depend on, and measures who notices, who works around it, and what survives the repair. It also compares one agent with four at the same total token budget, and measures how often agreeing reviewers are wrong together.
+SwarmLab runs a real swarm of open-weight agents on a multi-module coding task, plants a silent fault in a module they all depend on, and measures who notices, who works around it, and what survives the repair. It also compares one agent with four at the same planned token budget, and measures how often agreeing reviewers are wrong together.
 
 Results: [`docs/research_report.md`](docs/research_report.md), with a one-page summary at the top. Generated table: [`results/table.md`](results/table.md).
 Read [`docs/limitations.md`](docs/limitations.md) before quoting a number. This is a small study on one 20B model, one custom benchmark (PolyConf) and one planted fault. It is not a Swarmbench, ProgramBench or Agensh result, and it is not affiliated with Acyclic Labs.
