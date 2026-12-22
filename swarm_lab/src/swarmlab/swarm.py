@@ -24,7 +24,8 @@ from .grade import BENCH, DEPS, MODULES, dependents
 from .inference import Budget, BudgetExceeded, Client, Reply
 from .repo import Repo
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v2"      # wording of the prompts
+ENGINE_VERSION = "v3"      # v3: token budget reserved per call. All recorded runs used v2, which logged no engine version
 
 SYSTEM = """You are an autonomous software engineer working in a shared Python 3.13 repository (package `polyconf`, standard library only).
 You own exactly one module at a time and may only change that file. Work with the tools; do not describe code in prose.
@@ -102,7 +103,7 @@ class Swarm:
         self.author: dict[str, str] = {m: "snapshot" for m in base}
         self.alerts: dict[str, str] = {}
         self.harden_done = 0
-        self.log.emit("run_start", config=asdict(cfg), model=client.model, prompt_version=PROMPT_VERSION,
+        self.log.emit("run_start", config=asdict(cfg), model=client.model, prompt_version=PROMPT_VERSION, engine_version=ENGINE_VERSION,
                       base={m: s for m, s in base.items()})
         for i, m in enumerate(MODULES):
             if m not in base:

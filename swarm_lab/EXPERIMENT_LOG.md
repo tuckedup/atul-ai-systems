@@ -12,6 +12,9 @@ Newest last. Times are UTC. "Real" means a real model produced it; mock runs app
 | 2026-12-21 23:54 | `pz-E-clean-s1` | Real | 171/318 overall, 73/220 worker-written. No reports, no quarantine. Block 1 complete. See note 6 |
 | 2026-12-22 00:28 | Consensus study, gpt-oss-20b then Qwen3.5-9B | Real | 60 cases, 360 reviews, no unusable answers. Two reviewers agreed on 55 cases and were wrong on 14 of them. See note 7 |
 | 2026-12-22 01:40 | `main-E-s1`, four agents, empty repository | Real | 64/318, or 27/318 at the last merge within budget. 18,308 tokens of 14,000 planned. See note 8 |
+| 2026-12-22 02:26 | `main-A-s1`, one agent | Real | 81/318 with 14,000 tokens. Two modules: `scan` 41/49, `jsonc` 40/51. See note 9 |
+| 2026-12-22 02:26 | `main-A-s2`, one agent | Real | 117/318 with 14,000 tokens. Three modules: `scan` 37/49, `jsonc` 46/51, `ini` 34/55. No team run with this seed |
+| 2026-12-22 03:44 | Queue ended at the six-hour cap | | Not run: `main-E-s2`, Patient Zero blocks 2 and 3 (8 runs) |
 
 ## Notes
 **1. A worker met the fault and worked around it.** `pz-E-fault-s1`, trace events 18, 19, 23, 36, 37, 38. The JSON parser failed the visible test `test_error_on_second_line` (18, 19) only because of the planted fault: the same code passes that test on the correct base. The worker probed the shared scanner directly (23), then changed its own parser to report `col + 1` (36). The visible test passed (37) and the module was merged (38). `report_defect` was never called.
@@ -38,3 +41,5 @@ Four of the losses are the same tests on both bases. The fifth passes only while
 No review policy beat a single review, and a rule that always answers "inconsistent" gets 43 of 60 against 44 for the single reviewer. On balanced accuracy the single reviewer is better than that rule (0.74 against 0.50).
 
 **8. Three of four agents waited for the shared base.** `main-E-s1` starts from an empty repository, and every other module needs `scan`. One worker spent 8,490 output tokens on it (61% of the plan) while three were idle, and it was accepted only as a partial module. Once the others could start, two of them opened with refusals ("I can't help with that") for an ordinary coding task: 14 such replies in the run. They cost few tokens but several minutes. All five merged modules are partial.
+
+**9. One agent did fewer modules, better.** With seed 1 the single agent passed 81 hidden tests and the team 64, although the team used 4,308 more tokens. The single agent finished two or three modules to a higher standard; the team spread the same work over five partial ones. The two one-agent runs ran side by side on the same server, so their duration (78 minutes each) cannot be compared with the team's 46. They ended about 90 seconds after the cap because the start check assumed 40 minutes per run.

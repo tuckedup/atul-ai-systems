@@ -1,3 +1,6 @@
+import concurrent.futures as cf
+import io
+import json
 import time
 
 import pytest
@@ -31,12 +34,56 @@ def test_grader_totals_match_suite():
 
 def test_budget_is_shared_and_hard(tmp_path):
     files, ev, s = run(tmp_path, n_agents=4, max_output_tokens=500)
-    assert s.budget.output_tokens <= 500 + 4 * 100
+    assert s.budget.output_tokens <= 500
     assert any(e["kind"] == "budget_stop" for e in ev)
     b = Budget(10)
     b.add(0, 0, 10, 0)
     with pytest.raises(BudgetExceeded):
         b.check()
+
+
+def _parallel_calls(monkeypatch, client, budget, n=12):
+    """Calls overlap and each uses everything it was allowed, the worst case for a shared limit."""
+    def urlopen(req, timeout):
+        time.sleep(0.05)
+        body = json.loads(req.data)
+        return io.BytesIO(json.dumps({"usage": {"prompt_tokens": 5, "completion_tokens": body["max_tokens"]},
+                                      "choices": [{"message": {"content": "x"}, "finish_reason": "stop"}]}).encode())
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+
+    def worker(_):
+        try:
+            while True:
+                client.chat([{"role": "user", "content": "hi"}], budget, max_tokens=700)
+        except BudgetExceeded:
+            pass
+    with cf.ThreadPoolExecutor(n) as ex:
+        list(ex.map(worker, range(n)))
+
+
+def test_parallel_calls_cannot_overshoot_the_token_limit(monkeypatch):
+    b = Budget(5000)
+    _parallel_calls(monkeypatch, Client("http://127.0.0.1:1", "m"), b)
+    assert 5000 - 256 < b.output_tokens <= 5000 and b.reserved_tokens == 0
+
+
+def test_parallel_calls_cannot_overshoot_the_spending_limit(monkeypatch):
+    b = Budget(10**9, max_cost_usd=0.01)
+    _parallel_calls(monkeypatch, Client("https://api.example.com/v1", "m", usd_per_m_in=1.0, usd_per_m_out=2.0), b)
+    assert 0.009 < b.cost_usd <= 0.01
+
+
+def test_lost_priced_call_is_charged_and_not_repeated(monkeypatch):
+    sent = []
+
+    def urlopen(req, timeout):
+        sent.append(req)
+        raise TimeoutError
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+    b = Budget(10**6, max_cost_usd=1.0)
+    with pytest.raises(OSError):
+        Client("https://api.example.com/v1", "m", usd_per_m_out=2.0).chat([], b, max_tokens=700)
+    assert len(sent) == 1 and b.cost_usd == pytest.approx(700 * 2 / 1e6)
 
 
 def test_priced_endpoint_refused_at_zero_dollars():

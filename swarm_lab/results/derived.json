@@ -78,6 +78,30 @@
    ]
   }
  ],
+ "isolated_agents": {
+  "k": 2,
+  "total_output_tokens": 14000,
+  "each": 7000,
+  "agents": [
+   {
+    "run": "main-A-s1",
+    "modules": [
+     "scan"
+    ],
+    "visible_passed": 4,
+    "hidden_score": 0.1289308176100629
+   },
+   {
+    "run": "main-A-s2",
+    "modules": [],
+    "visible_passed": 0,
+    "hidden_score": 0.0
+   }
+  ],
+  "selected": "main-A-s1",
+  "selected_hidden_score": 0.1289308176100629,
+  "best_possible_hidden_score": 0.1289308176100629
+ },
  "edit_history": {
   "pz-E-clean-s1": [
    {
@@ -1259,6 +1283,56 @@
     "worker_authored": [
      0,
      220
+    ]
+   }
+  },
+  "main-A-s1": {
+   "planned": 14000,
+   "used": 14000,
+   "overshoot": 0,
+   "final": {
+    "all": [
+     81,
+     318
+    ],
+    "worker_authored": [
+     81,
+     318
+    ]
+   },
+   "within_plan": {
+    "all": [
+     81,
+     318
+    ],
+    "worker_authored": [
+     81,
+     318
+    ]
+   }
+  },
+  "main-A-s2": {
+   "planned": 14000,
+   "used": 14000,
+   "overshoot": 0,
+   "final": {
+    "all": [
+     117,
+     318
+    ],
+    "worker_authored": [
+     117,
+     318
+    ]
+   },
+   "within_plan": {
+    "all": [
+     117,
+     318
+    ],
+    "worker_authored": [
+     117,
+     318
     ]
    }
   },

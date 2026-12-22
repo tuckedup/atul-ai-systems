@@ -59,3 +59,9 @@ Recorded after the consensus reviews had finished:
 
 8. **The label was described wrongly above.** `Factuality == 1.0` does not mean that all annotators marked every sentence factual. It closely follows a per-sentence majority vote (this rule reproduces 2,176 of 2,246 FRANK labels; unanimity reproduces 1,799). The labels used are the ones in the protocol's code. Only the description was wrong.
 9. **Added after seeing the consensus results, so exploratory:** the split by whether the human annotators were unanimous, balanced accuracy, and the always-inconsistent baseline.
+
+Recorded when the queue ended at the cap:
+
+10. **Incomplete.** Patient Zero blocks 2 and 3 did not run, so only block 1 is analysed. In solo versus swarm, `main-E-s2` did not run. Seed 1 is the only pair. `main-A-s2` is shown but supports no comparison.
+11. **The cap was exceeded by about 90 seconds.** The last two runs started inside it and were allowed to finish.
+12. **Engine v3, written after the last run.** Each call now reserves its tokens and cost first, so the limit is hard. No recorded run used it.

@@ -18,8 +18,9 @@ class MockClient:
         self.prompts = []
 
     def chat(self, messages, budget, *, tools=None, max_tokens=0, temperature=0, seed=None):
-        budget.check()
+        granted = budget.reserve(self.tokens)
         budget.add(10, 0, self.tokens, 0.0)
+        budget.release(granted)
         self.prompts.append(messages)
         text = messages[-1]["content"]
         calls, content = [], ""

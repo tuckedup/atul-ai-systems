@@ -608,6 +608,218 @@
  ],
  "solo_vs_swarm": [
   {
+   "run": "main-A-s1",
+   "n_agents": 1,
+   "policy": "standard",
+   "seed": 1,
+   "base": {},
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.25471698113207547,
+   "modules": {
+    "scan": [
+     41,
+     49
+    ],
+    "jsonc": [
+     40,
+     51
+    ],
+    "ini": [
+     0,
+     55
+    ],
+    "tomlite": [
+     0,
+     49
+    ],
+    "query": [
+     0,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.25471698113207547,
+   "live_modules": [
+    "scan",
+    "jsonc",
+    "ini",
+    "tomlite",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 14000,
+   "input_tokens": 16452,
+   "cached_tokens": 73527,
+   "calls": 19,
+   "cost_usd": 0.0,
+   "wall_s": 4657.597,
+   "agent_seconds_inference": 4653.58,
+   "tokens_by_kind": {
+    "build": 14000
+   },
+   "merges": 2,
+   "partial_merges": 1,
+   "merge_rejections": 2,
+   "acceptance_rate": 0.5,
+   "tokens_unmerged": 0,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.014,
+     "score": 0.0,
+     "module": null
+    },
+    {
+     "out_tokens": 2745,
+     "t": 907.157,
+     "score": 0.1289308176100629,
+     "module": "scan"
+    },
+    {
+     "out_tokens": 14000,
+     "t": 4657.561,
+     "score": 0.25471698113207547,
+     "module": "jsonc"
+    }
+   ],
+   "first_verified_contribution_s": 907.157,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [
+      "test_errors[[\\n \"a\\\\q\"]-want20]"
+     ],
+     "adapted": [],
+     "own": 10
+    }
+   }
+  },
+  {
+   "run": "main-A-s2",
+   "n_agents": 1,
+   "policy": "standard",
+   "seed": 2,
+   "base": {},
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.36792452830188677,
+   "modules": {
+    "scan": [
+     37,
+     49
+    ],
+    "jsonc": [
+     46,
+     51
+    ],
+    "ini": [
+     34,
+     55
+    ],
+    "tomlite": [
+     0,
+     49
+    ],
+    "query": [
+     0,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.36792452830188677,
+   "live_modules": [
+    "scan",
+    "jsonc",
+    "ini",
+    "tomlite",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 14000,
+   "input_tokens": 27405,
+   "cached_tokens": 65164,
+   "calls": 22,
+   "cost_usd": 0.0,
+   "wall_s": 4659.255,
+   "agent_seconds_inference": 4655.02,
+   "tokens_by_kind": {
+    "build": 14000
+   },
+   "merges": 3,
+   "partial_merges": 0,
+   "merge_rejections": 1,
+   "acceptance_rate": 0.75,
+   "tokens_unmerged": 322,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.015,
+     "score": 0.0,
+     "module": null
+    },
+    {
+     "out_tokens": 7216,
+     "t": 2406.056,
+     "score": 0.11635220125786164,
+     "module": "scan"
+    },
+    {
+     "out_tokens": 9315,
+     "t": 3011.312,
+     "score": 0.2610062893081761,
+     "module": "jsonc"
+    },
+    {
+     "out_tokens": 13678,
+     "t": 4506.448,
+     "score": 0.36792452830188677,
+     "module": "ini"
+    }
+   ],
+   "first_verified_contribution_s": 2406.056,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [
+      "test_errors[[\\n \"a\\\\q\"]-want20]",
+      "test_errors[[\\n \"abc-want21]"
+     ],
+     "adapted": [],
+     "own": 3
+    },
+    "ini": {
+     "inherited": [],
+     "adapted": [],
+     "own": 21
+    }
+   }
+  },
+  {
    "run": "main-E-s1",
    "n_agents": 4,
    "policy": "standard",
