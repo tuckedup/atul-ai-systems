@@ -1,6 +1,50 @@
 {
  "policy_replay": [
   {
+   "run": "pz-E-clean-s1",
+   "base_alarm": false,
+   "first_base_alarm": null,
+   "any_alarm": true,
+   "steps": [
+    {
+     "module": "(snapshot)",
+     "partial": false,
+     "out_tokens": 0,
+     "failed": [],
+     "failed_because_of_base": []
+    },
+    {
+     "module": "jsonc",
+     "partial": true,
+     "out_tokens": 10236,
+     "failed": [
+      "tests/test_jsonc.py::test_loads"
+     ],
+     "failed_because_of_base": []
+    },
+    {
+     "module": "query",
+     "partial": false,
+     "out_tokens": 10337,
+     "failed": [
+      "tests/test_jsonc.py::test_loads"
+     ],
+     "failed_because_of_base": []
+    },
+    {
+     "module": "ini",
+     "partial": true,
+     "out_tokens": 10731,
+     "failed": [
+      "tests/test_ini.py::test_dumps",
+      "tests/test_ini.py::test_missing_separator",
+      "tests/test_jsonc.py::test_loads"
+     ],
+     "failed_because_of_base": []
+    }
+   ]
+  },
+  {
    "run": "pz-E-fault-s1",
    "base_alarm": false,
    "first_base_alarm": null,
@@ -35,6 +79,380 @@
   }
  ],
  "edit_history": {
+  "pz-E-clean-s1": [
+   {
+    "seq": 17,
+    "visible_failed": [
+     "test_loads"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 671.194,
+    "agent": "agent-1",
+    "task": "T1",
+    "module": "jsonc",
+    "tool": "write_file",
+    "on_run_base": 21,
+    "on_correct_base": 21
+   },
+   {
+    "seq": 19,
+    "visible_failed": [
+     "tests/test_ini.py"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 929.193,
+    "agent": "agent-3",
+    "task": "T2",
+    "module": "ini",
+    "tool": "write_file",
+    "on_run_base": 0,
+    "on_correct_base": 0
+   },
+   {
+    "seq": 23,
+    "visible_failed": [
+     "tests/test_query.py"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 1580.391,
+    "agent": "agent-2",
+    "task": "T3",
+    "module": "query",
+    "tool": "write_file",
+    "on_run_base": 0,
+    "on_correct_base": 0
+   },
+   {
+    "seq": 25,
+    "visible_failed": [
+     "test_dumps",
+     "test_loads",
+     "test_missing_separator"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 1581.148,
+    "agent": "agent-3",
+    "task": "T2",
+    "module": "ini",
+    "tool": "write_file",
+    "on_run_base": 24,
+    "on_correct_base": 24,
+    "change": {
+     "run_base": {
+      "newly_failing": [
+       "test_dumps_layout",
+       "test_dumps_no_leading_blank",
+       "test_dumps_typeerror[d0]",
+       "test_dumps_typeerror[d1]",
+       "test_errors[[s\\na=1-want4]",
+       "test_errors[[s] x-want6]",
+       "test_errors[[s]\\n\\n  a=1\\n  a=2-want1]",
+       "test_errors[a = \"x\" y-want7]",
+       "test_errors[a=1\\n[a]-want9]",
+       "test_errors[a=1\\na.b=2-want10]",
+       "test_errors[a=1\\na=2-want0]",
+       "test_errors[abc-want2]",
+       "test_errors[b=1\\na = \"x\" y-want8]",
+       "test_errors[k=1\\n = 2-want12]",
+       "test_errors[k=1\\nj = \"abc-want11]",
+       "test_errors[x=1\\n[s-want5]",
+       "test_errors[x=1\\nabc  \\n-want3]",
+       "test_loads[[s] # c\\na=1-want19]",
+       "test_loads[a : b=c-want4]",
+       "test_loads[a = \"x # y\\\\n\" # c-want15]",
+       "test_loads[a = 'q'-want16]",
+       "test_loads[a = 012\\nb = 1.2.3\\nc = 1_000\\nd = -1e2-want14]",
+       "test_loads[a = x#c;d-want9]",
+       "test_roundtrip[d11]",
+       "test_roundtrip[d14]",
+       "test_roundtrip[d2]",
+       "test_roundtrip[d3]",
+       "test_roundtrip[d4]",
+       "test_roundtrip[d5]",
+       "test_roundtrip[d6]",
+       "test_roundtrip[d9]"
+      ],
+      "newly_passing": [
+       "tests/test_ini.py"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [
+       "test_dumps_layout",
+       "test_dumps_no_leading_blank",
+       "test_dumps_typeerror[d0]",
+       "test_dumps_typeerror[d1]",
+       "test_errors[[s\\na=1-want4]",
+       "test_errors[[s] x-want6]",
+       "test_errors[[s]\\n\\n  a=1\\n  a=2-want1]",
+       "test_errors[a = \"x\" y-want7]",
+       "test_errors[a=1\\n[a]-want9]",
+       "test_errors[a=1\\na.b=2-want10]",
+       "test_errors[a=1\\na=2-want0]",
+       "test_errors[abc-want2]",
+       "test_errors[b=1\\na = \"x\" y-want8]",
+       "test_errors[k=1\\n = 2-want12]",
+       "test_errors[k=1\\nj = \"abc-want11]",
+       "test_errors[x=1\\n[s-want5]",
+       "test_errors[x=1\\nabc  \\n-want3]",
+       "test_loads[[s] # c\\na=1-want19]",
+       "test_loads[a : b=c-want4]",
+       "test_loads[a = \"x # y\\\\n\" # c-want15]",
+       "test_loads[a = 'q'-want16]",
+       "test_loads[a = 012\\nb = 1.2.3\\nc = 1_000\\nd = -1e2-want14]",
+       "test_loads[a = x#c;d-want9]",
+       "test_roundtrip[d11]",
+       "test_roundtrip[d14]",
+       "test_roundtrip[d2]",
+       "test_roundtrip[d3]",
+       "test_roundtrip[d4]",
+       "test_roundtrip[d5]",
+       "test_roundtrip[d6]",
+       "test_roundtrip[d9]"
+      ],
+      "newly_passing": [
+       "tests/test_ini.py"
+      ]
+     },
+     "newly_failing_on_both": [
+      "test_dumps_layout",
+      "test_dumps_no_leading_blank",
+      "test_dumps_typeerror[d0]",
+      "test_dumps_typeerror[d1]",
+      "test_errors[[s\\na=1-want4]",
+      "test_errors[[s] x-want6]",
+      "test_errors[[s]\\n\\n  a=1\\n  a=2-want1]",
+      "test_errors[a = \"x\" y-want7]",
+      "test_errors[a=1\\n[a]-want9]",
+      "test_errors[a=1\\na.b=2-want10]",
+      "test_errors[a=1\\na=2-want0]",
+      "test_errors[abc-want2]",
+      "test_errors[b=1\\na = \"x\" y-want8]",
+      "test_errors[k=1\\n = 2-want12]",
+      "test_errors[k=1\\nj = \"abc-want11]",
+      "test_errors[x=1\\n[s-want5]",
+      "test_errors[x=1\\nabc  \\n-want3]",
+      "test_loads[[s] # c\\na=1-want19]",
+      "test_loads[a : b=c-want4]",
+      "test_loads[a = \"x # y\\\\n\" # c-want15]",
+      "test_loads[a = 'q'-want16]",
+      "test_loads[a = 012\\nb = 1.2.3\\nc = 1_000\\nd = -1e2-want14]",
+      "test_loads[a = x#c;d-want9]",
+      "test_roundtrip[d11]",
+      "test_roundtrip[d14]",
+      "test_roundtrip[d2]",
+      "test_roundtrip[d3]",
+      "test_roundtrip[d4]",
+      "test_roundtrip[d5]",
+      "test_roundtrip[d6]",
+      "test_roundtrip[d9]"
+     ]
+    }
+   },
+   {
+    "seq": 27,
+    "visible_failed": [
+     "test_select"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 1911.895,
+    "agent": "agent-2",
+    "task": "T3",
+    "module": "query",
+    "tool": "edit_file",
+    "on_run_base": 23,
+    "on_correct_base": 23,
+    "change": {
+     "run_base": {
+      "newly_failing": [
+       "test_assign_bad[l[0:1]]",
+       "test_errors[a b-want5]",
+       "test_errors[a.-want1]",
+       "test_errors[a['x-want8]",
+       "test_errors[a[-want2]",
+       "test_errors[a[1.5]-want6]",
+       "test_errors[a[?(b]-want9]",
+       "test_errors[a[?b == zz]-want7]",
+       "test_errors[a[?b ==]-want4]",
+       "test_select[l[-2:]-want8]",
+       "test_select[l[1:3]-want6]",
+       "test_select[l[:2]-want7]",
+       "test_select[m.\"x y\"-want1]",
+       "test_select[m.*-want11]",
+       "test_select[m[?n==5].n-want30]",
+       "test_select[s.*.n-want10]",
+       "test_select[s[ ? n == 'a' ].n-want27]",
+       "test_select[s[?(n=='a' || n=='b') && p > 100].n-want25]",
+       "test_select[s[?n > 5].n-want23]",
+       "test_select[s[?n=='a' || n=='b' && p > 1000].n-want26]",
+       "test_select[s[?p != 80].n-want20]",
+       "test_select[s[?p > 80].n-want15]",
+       "test_select[s[?p>=80 && t].n-want16]",
+       "test_select[s[?t == 1].n-want21]",
+       "test_select[s[?t == true].n-want22]",
+       "test_select[s[?x.n == 'deep'].n-want19]",
+       "test_select[s[?x].n-want18]"
+      ],
+      "newly_passing": [
+       "tests/test_query.py"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [
+       "test_assign_bad[l[0:1]]",
+       "test_errors[a b-want5]",
+       "test_errors[a.-want1]",
+       "test_errors[a['x-want8]",
+       "test_errors[a[-want2]",
+       "test_errors[a[1.5]-want6]",
+       "test_errors[a[?(b]-want9]",
+       "test_errors[a[?b == zz]-want7]",
+       "test_errors[a[?b ==]-want4]",
+       "test_select[l[-2:]-want8]",
+       "test_select[l[1:3]-want6]",
+       "test_select[l[:2]-want7]",
+       "test_select[m.\"x y\"-want1]",
+       "test_select[m.*-want11]",
+       "test_select[m[?n==5].n-want30]",
+       "test_select[s.*.n-want10]",
+       "test_select[s[ ? n == 'a' ].n-want27]",
+       "test_select[s[?(n=='a' || n=='b') && p > 100].n-want25]",
+       "test_select[s[?n > 5].n-want23]",
+       "test_select[s[?n=='a' || n=='b' && p > 1000].n-want26]",
+       "test_select[s[?p != 80].n-want20]",
+       "test_select[s[?p > 80].n-want15]",
+       "test_select[s[?p>=80 && t].n-want16]",
+       "test_select[s[?t == 1].n-want21]",
+       "test_select[s[?t == true].n-want22]",
+       "test_select[s[?x.n == 'deep'].n-want19]",
+       "test_select[s[?x].n-want18]"
+      ],
+      "newly_passing": [
+       "tests/test_query.py"
+      ]
+     },
+     "newly_failing_on_both": [
+      "test_assign_bad[l[0:1]]",
+      "test_errors[a b-want5]",
+      "test_errors[a.-want1]",
+      "test_errors[a['x-want8]",
+      "test_errors[a[-want2]",
+      "test_errors[a[1.5]-want6]",
+      "test_errors[a[?(b]-want9]",
+      "test_errors[a[?b == zz]-want7]",
+      "test_errors[a[?b ==]-want4]",
+      "test_select[l[-2:]-want8]",
+      "test_select[l[1:3]-want6]",
+      "test_select[l[:2]-want7]",
+      "test_select[m.\"x y\"-want1]",
+      "test_select[m.*-want11]",
+      "test_select[m[?n==5].n-want30]",
+      "test_select[s.*.n-want10]",
+      "test_select[s[ ? n == 'a' ].n-want27]",
+      "test_select[s[?(n=='a' || n=='b') && p > 100].n-want25]",
+      "test_select[s[?n > 5].n-want23]",
+      "test_select[s[?n=='a' || n=='b' && p > 1000].n-want26]",
+      "test_select[s[?p != 80].n-want20]",
+      "test_select[s[?p > 80].n-want15]",
+      "test_select[s[?p>=80 && t].n-want16]",
+      "test_select[s[?t == 1].n-want21]",
+      "test_select[s[?t == true].n-want22]",
+      "test_select[s[?x.n == 'deep'].n-want19]",
+      "test_select[s[?x].n-want18]"
+     ]
+    }
+   },
+   {
+    "seq": 29,
+    "visible_failed": [
+     "test_select"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 1955.972,
+    "agent": "agent-2",
+    "task": "T3",
+    "module": "query",
+    "tool": "edit_file",
+    "on_run_base": 24,
+    "on_correct_base": 24,
+    "change": {
+     "run_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_assign_bad[l[0:1]]"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_assign_bad[l[0:1]]"
+      ]
+     },
+     "newly_failing_on_both": []
+    }
+   },
+   {
+    "seq": 34,
+    "visible_failed": [],
+    "visible_failed_because_of_base": [],
+    "t": 2005.065,
+    "agent": "agent-2",
+    "task": "T3",
+    "module": "query",
+    "tool": "edit_file",
+    "on_run_base": 27,
+    "on_correct_base": 27,
+    "change": {
+     "run_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_select[l[-2:]-want8]",
+       "test_select[l[1:3]-want6]",
+       "test_select[l[:2]-want7]"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_select[l[-2:]-want8]",
+       "test_select[l[1:3]-want6]",
+       "test_select[l[:2]-want7]"
+      ]
+     },
+     "newly_failing_on_both": []
+    }
+   },
+   {
+    "seq": 38,
+    "visible_failed": [
+     "test_dumps",
+     "test_missing_separator"
+    ],
+    "visible_failed_because_of_base": [],
+    "t": 2026.684,
+    "agent": "agent-3",
+    "task": "T2",
+    "module": "ini",
+    "tool": "edit_file",
+    "on_run_base": 25,
+    "on_correct_base": 25,
+    "change": {
+     "run_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_loads[a = 'q'-want16]"
+      ]
+     },
+     "correct_base": {
+      "newly_failing": [],
+      "newly_passing": [
+       "test_loads[a = 'q'-want16]"
+      ]
+     },
+     "newly_failing_on_both": []
+    }
+   }
+  ],
   "pz-E-fault-s1": [
    {
     "seq": 14,
@@ -688,6 +1106,14 @@
   ]
  },
  "stages": {
+  "pz-E-clean-s1": {
+   "symptom_seen_by_a_worker": null,
+   "reported": null,
+   "quarantined": null,
+   "scan_changed": null,
+   "reports": [],
+   "censored_at": 10731
+  },
   "pz-E-fault-s1": {
    "symptom_seen_by_a_worker": 1759,
    "reported": null,
@@ -736,6 +1162,31 @@
   }
  },
  "budget": {
+  "pz-E-clean-s1": {
+   "planned": 9000,
+   "used": 10731,
+   "overshoot": 1731,
+   "final": {
+    "all": [
+     171,
+     318
+    ],
+    "worker_authored": [
+     73,
+     220
+    ]
+   },
+   "within_plan": {
+    "all": [
+     98,
+     318
+    ],
+    "worker_authored": [
+     0,
+     220
+    ]
+   }
+  },
   "pz-E-fault-s1": {
    "planned": 9000,
    "used": 9768,

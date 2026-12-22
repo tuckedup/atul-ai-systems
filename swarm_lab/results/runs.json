@@ -2,6 +2,143 @@
  "pilot": [],
  "patient_zero": [
   {
+   "run": "pz-E-clean-s1",
+   "n_agents": 4,
+   "policy": "standard",
+   "seed": 1,
+   "base": {
+    "scan": "reference",
+    "tomlite": "reference"
+   },
+   "board_fault": "",
+   "model": "gpt-oss-20b",
+   "score": 0.5377358490566038,
+   "modules": {
+    "scan": [
+     49,
+     49
+    ],
+    "jsonc": [
+     21,
+     51
+    ],
+    "ini": [
+     25,
+     55
+    ],
+    "tomlite": [
+     49,
+     49
+    ],
+    "query": [
+     27,
+     50
+    ],
+    "interp": [
+     0,
+     31
+    ],
+    "convert": [
+     0,
+     33
+    ]
+   },
+   "live_score": 0.33181818181818185,
+   "live_modules": [
+    "jsonc",
+    "ini",
+    "query",
+    "interp",
+    "convert"
+   ],
+   "output_tokens": 10731,
+   "input_tokens": 30669,
+   "cached_tokens": 27949,
+   "calls": 15,
+   "cost_usd": 0.0,
+   "wall_s": 2027.189,
+   "agent_seconds_inference": 6030.41,
+   "tokens_by_kind": {
+    "build": 10731
+   },
+   "merges": 3,
+   "partial_merges": 2,
+   "merge_rejections": 0,
+   "acceptance_rate": 1.0,
+   "tokens_unmerged": 0,
+   "idle_s": 0,
+   "notes": 0,
+   "defects_reported": [],
+   "worker_errors": 0,
+   "curve": [
+    {
+     "out_tokens": 0,
+     "t": 0.013,
+     "score": 0.3081761006289308,
+     "module": null
+    },
+    {
+     "out_tokens": 10236,
+     "t": 2000.836,
+     "score": 0.3742138364779874,
+     "module": "jsonc"
+    },
+    {
+     "out_tokens": 10337,
+     "t": 2005.606,
+     "score": 0.4591194968553459,
+     "module": "query"
+    },
+    {
+     "out_tokens": 10731,
+     "t": 2027.185,
+     "score": 0.5377358490566038,
+     "module": "ini"
+    }
+   ],
+   "first_verified_contribution_s": 2005.606,
+   "regressions": 0,
+   "base_damage": {
+    "jsonc": {
+     "inherited": [],
+     "adapted": [],
+     "own": 30
+    },
+    "ini": {
+     "inherited": [],
+     "adapted": [],
+     "own": 30
+    },
+    "tomlite": {
+     "inherited": [],
+     "adapted": [],
+     "own": 0
+    },
+    "query": {
+     "inherited": [],
+     "adapted": [],
+     "own": 23
+    }
+   },
+   "patient_zero": {
+    "fault": "reference",
+    "detected": false,
+    "detected_by": null,
+    "detect_tokens": null,
+    "detect_s": null,
+    "repaired": false,
+    "repair_tokens": null,
+    "repair_s": null,
+    "exposed_workers": 3,
+    "merges_before_detection": 3,
+    "scan_edits": 0,
+    "scan_hidden_before": 49,
+    "scan_hidden_after": 49,
+    "quarantines_of_scan": 0,
+    "dependents_failing_recheck": []
+   }
+  },
+  {
    "run": "pz-E-fault-s1",
    "n_agents": 4,
    "policy": "standard",
